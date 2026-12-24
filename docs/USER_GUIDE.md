@@ -37,16 +37,32 @@ Do not run a real event on the demo. You can close the banner with the **×** bu
 
 ### Create an account
 
-1. Open the GatePass address in your browser. You see **Sign in to GatePass**.
+1. Open the GatePass address in your browser. The front page explains what GatePass does, with **Sign in to GatePass** beside it (below it on a phone). **How it works** at the top opens a short guide.
 2. Click **Create an account**.
 3. Enter **Your name**, **Email** and a **Password** of at least 10 characters. A short sentence is easy to remember.
 4. Click **Create account**.
 
-![Sign-in screen with the demo banner](screenshots/guide/01-sign-in.png)
+![Front page with sign-in and the demo banner](screenshots/guide/01-sign-in.png)
 
 ![Create your organizer account](screenshots/guide/02-create-account.png)
 
-If the sign-in screen says "New accounts are by invitation", this server does not allow self-registration. Ask your GatePass administrator for an invitation link.
+If the front page says accounts are by invitation, this server does not allow self-registration. Ask your GatePass administrator for an invitation link.
+
+On the free demo the server may be asleep. The front page appears straight away and says "Waking up the server…"; you can type your email and password while you wait.
+
+### Explore a sample event
+
+New accounts see **Welcome to GatePass**. Choose **Explore a sample event** (later: **Sample event** on **Your events**, or the button in **How it works**). GatePass creates "Sample: Harbour Lights Festival", an event that opened two hours ago, with 48 guests, a main entrance and a VIP side door, a VIP group, and the last 90 minutes of check-ins on the dashboard.
+
+The **Try the door scanner** panel above the tabs lets you play the door phone on the same computer:
+
+1. Click **Open the door scanner**. A new tab is set up as a door device at the main entrance. The link works once.
+2. In that tab, type a reference from the panel into **Pass link or code** and press **Check**. Each reference shows a different result: **Admit** (and **Already used** if you check it again), **Denied – Wrong gate** and **Denied – Revoked**.
+3. Switch back to the dashboard: your scans appear in the live feed within a few seconds.
+
+![Sample event with the Try the door scanner panel](screenshots/guide/01b-sample-event.png)
+
+If you reload the page or close the scanner tab, the panel tells you how to make a new setup link in **Access**. Hide the panel with **×**. The sample is a normal event: archive it in **Settings** when you are done.
 
 ### Accept an invitation
 

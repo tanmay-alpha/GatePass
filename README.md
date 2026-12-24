@@ -8,7 +8,14 @@ Organizers configure events, gates and admission rules, issue QR passes, and mon
 
 [Live demo](https://gatepass-sandy.vercel.app) · [Screenshots](#screenshots) · [Run locally](#run-it-locally) · [Architecture](docs/architecture.md)
 
-**Release status:** the reviewed implementation is on [PR #15](https://github.com/tanmay-alpha/GatePass/pull/15), not yet merged into `main`. The public demo serves the older release and its API returned HTTP 503 on the latest check. Use the local walkthrough for a reliable evaluation. The free backend has no verified durable storage; do not use the public demo for real admissions.
+**Demo status:** the live demo runs `main`. The free backend sleeps when idle, so the first request can take up to a minute; the front page appears at once and says the server is waking. Demo data is erased whenever the server restarts — do not use it for real admissions.
+
+## Try it in two minutes
+
+1. Open the [live demo](https://gatepass-sandy.vercel.app) (or [run it locally](#run-it-locally)). The front page explains what GatePass does; **How it works** is a plain-language guide.
+2. **Create an account**, then choose **Explore a sample event**. GatePass builds “Harbour Lights Festival”: open for two hours, 48 guests, two gates, a VIP group and 90 minutes of check-ins and refusals on the live dashboard.
+3. In the **Try the door scanner** panel, click **Open the door scanner**: a second tab becomes a door phone at the main entrance.
+4. Type one of the listed pass references and press **Check** — you get **Admit**, then **Already used** on a second try, **Denied: wrong gate** for the VIP pass and **Denied: revoked** for the cancelled one. Switch back: the dashboard counts your scans within seconds.
 
 Docs: [user guide](docs/USER_GUIDE.md) · [TODO](TODO.md) · [engineering audit & tracker](docs/engineering-audit.md) · [roadmap](docs/implementation-roadmap.md) · [security & threat model](docs/security-and-threat-model.md) · [test matrix](docs/test-matrix.md) · [performance](docs/performance.md) · [deployment runbook](docs/deployment-runbook.md) · [architecture](docs/architecture.md) · [decisions](docs/decisions/README.md)
 
@@ -18,11 +25,16 @@ Docs: [user guide](docs/USER_GUIDE.md) · [TODO](TODO.md) · [engineering audit 
 - **Recovery:** schema migrations with pre-upgrade backups, integrity verification, restore tooling and an isolated upgrade/rollback rehearsal.
 - **Secure email outbox:** AES-256-GCM-sealed links, key rotation, per-event fair scheduling and explicit handling of potentially sent messages beyond the provider's deduplication window. No exactly-once email claim.
 - **Operational performance:** chunked exports let door requests continue during downloads. On a laptop with a 25,000-pass event, admission p95 during exports fell from **1,784 ms to 170 ms**; this is not a hosted-capacity claim.
-- **Verification:** the recorded full local run passed **501 Vitest tests** and **227 Playwright tests**, with 4 platform-specific and 272 browser-gated skips respectively. CI also exercises Linux/Windows, Node 22/24, Docker restart persistence, CodeQL and secret scanning.
+- **Verification:** the latest full local Vitest run (2026-12-24) passed **512 tests** (4 platform-specific skips); the last recorded full Playwright run passed **227 browser tests**, and axe checks every screen — including the front page and guide — in light and dark at desktop and phone width. CI also exercises Linux/Windows, Node 22/24, Docker restart persistence, CodeQL and secret scanning.
 
 Methods, tradeoffs and complete results: [test matrix](docs/test-matrix.md) · [performance](docs/performance.md) · [architectural decisions](docs/decisions/README.md).
 
 ## What it does
+
+**Newcomers**
+- A public front page explains the product, the four-step flow, door verdicts and roles, with sign-in beside it. It renders without waiting for the backend, so a sleeping demo server shows a "waking up" note instead of a blank screen.
+- **How it works** (`#/help`): try-it steps, running a real event, what door staff see, and common questions; available signed out and from the top bar.
+- **Sample event** (`POST /api/events/sample`): a realistic event already in progress, built through the normal service methods on a simulated clock (redemptions are immutable, so history is never backdated), plus a guided walkthrough to scan a pass from a second browser tab.
 
 **Organizers (accounts with per-event roles)**
 - Sign up or accept an invitation; sign in with an HTTP-only session cookie. Passwords are hashed with scrypt; sessions end after 24 h idle or 7 days. "Forgot your password?" emails a one-time link when email is configured.
@@ -75,6 +87,10 @@ sequenceDiagram
 ## Screenshots
 
 Screenshots use synthetic data. The organizer Operations image is from the Phase 5 review; scanner and attendee captures below are from the earlier reviewed build.
+
+![Front page: what GatePass does, how it works, and sign-in](docs/screenshots/guide/01-sign-in.png)
+
+![Sample event with the guided door-scanner walkthrough](docs/screenshots/guide/01b-sample-event.png)
 
 ![Operations dashboard with event-day status, attendance, scanner health and alerts](docs/screenshots/review-2026-11-pass3/after/event-operations-dark-1440.png)
 
