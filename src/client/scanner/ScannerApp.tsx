@@ -307,7 +307,12 @@ function ScannerLogin({ error, onCredential }: { error: string; onCredential: (c
         }}
       >
         <h1>GatePass scanner</h1>
-        <p className="muted">Open the setup link from the organiser on this phone. If you cannot open it, paste it here.</p>
+        <p className="muted">
+          This is the door scanner: staff use it to check guests’ QR passes. Each phone is set up once for one event, with a link from the organizer.
+        </p>
+        <p className="muted small">
+          Open the setup link on this phone, or paste it below. Organizers create it in their event under <strong>Access → Scanner devices</strong>.
+        </p>
         <label>
           Setup link or code
           <input value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="https://…/scan#enroll=…" />
@@ -316,6 +321,9 @@ function ScannerLogin({ error, onCredential }: { error: string; onCredential: (c
         <button className="btn btn-primary" disabled={!value.trim()}>
           Set up this device
         </button>
+        <p className="muted small">
+          Not door staff? <a href="/">Go to GatePass for organizers</a> · <a href="/#/help">How GatePass works</a>
+        </p>
       </form>
     </main>
   );

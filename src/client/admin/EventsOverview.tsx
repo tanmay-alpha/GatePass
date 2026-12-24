@@ -1,4 +1,4 @@
-import { Calendar, CalendarPlus, MapPin } from 'lucide-react';
+import { Calendar, CalendarPlus, MapPin, Sparkles } from 'lucide-react';
 import type { EventSummary } from '../../shared/types';
 import { Bar, ToneBadge } from '../ui';
 import { formatRangeInZone } from '../time';
@@ -10,10 +10,13 @@ interface Props {
   events: EventSummary[];
   canCreate: boolean;
   onCreate: () => void;
+  /** Creates the sample event (POST /api/events/sample) and opens it. */
+  onCreateSample: () => void;
+  sampleBusy: boolean;
 }
 
 /** Landing page when no event is open: every event as a card, or a first-run guide when there are none. */
-export function EventsOverview({ events, canCreate, onCreate }: Props) {
+export function EventsOverview({ events, canCreate, onCreate, onCreateSample, sampleBusy }: Props) {
   const newEvent = canCreate ? (
     <button type="button" className="btn btn-primary" onClick={onCreate}>
       <CalendarPlus size={16} aria-hidden /> New event
@@ -26,13 +29,34 @@ export function EventsOverview({ events, canCreate, onCreate }: Props) {
         <div className="stack-sm">
           <h1 id="overview-title">Welcome to GatePass</h1>
           <p className="muted">
-            {canCreate
-              ? 'Three steps take an event from nothing to people walking through the door.'
-              : 'Your account works on events you are invited to; they appear here once you accept an invitation. Ask a platform administrator if you need to create your own.'}
+            {canCreate ? (
+              <>
+                GatePass checks guests in at the door with single-use QR passes. The quickest way to see how: open a sample event that is already running, then
+                scan a pass yourself. <a href="#/help">How GatePass works</a>
+              </>
+            ) : (
+              'Your account works on events you are invited to; they appear here once you accept an invitation. Ask a platform administrator if you need to create your own.'
+            )}
           </p>
         </div>
         {canCreate ? (
           <>
+            <section className="card first-run-sample" aria-labelledby="sample-title">
+              <span className="landing-step-icon">
+                <Sparkles size={20} aria-hidden />
+              </span>
+              <div className="stack-sm grow">
+                <h2 id="sample-title">Explore a sample event</h2>
+                <p className="muted small">
+                  “Harbour Lights Festival”, two hours into the evening: 48 guests, two gates, a VIP group and live check-ins on the dashboard. A short
+                  walkthrough lets you scan a pass from a second browser tab.
+                </p>
+              </div>
+              <button type="button" className="btn btn-primary" onClick={onCreateSample} disabled={sampleBusy}>
+                {sampleBusy ? 'Creating…' : 'Explore a sample event'}
+              </button>
+            </section>
+            <h2 className="label">Or start your own event</h2>
             <ol className="first-run-steps">
               <li>
                 <span className="setup-marker num" aria-hidden>
@@ -75,7 +99,14 @@ export function EventsOverview({ events, canCreate, onCreate }: Props) {
             {events.length} event{events.length === 1 ? '' : 's'}. Open one to issue passes, set up the doors and follow check-ins.
           </p>
         </div>
-        {newEvent}
+        {canCreate ? (
+          <div className="actions">
+            <button type="button" className="btn btn-secondary" onClick={onCreateSample} disabled={sampleBusy}>
+              <Sparkles size={16} aria-hidden /> {sampleBusy ? 'Creating…' : 'Sample event'}
+            </button>
+            {newEvent}
+          </div>
+        ) : null}
       </div>
       {current.length ? <EventGroup title={past.length ? 'Current and upcoming' : null} events={current} /> : null}
       {past.length ? <EventGroup title="Past" events={past} /> : null}

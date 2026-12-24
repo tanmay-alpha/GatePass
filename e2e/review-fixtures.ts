@@ -186,6 +186,8 @@ const eventTab = (id: string, label: string): Screen => ({
 /** Every screen the review covers. */
 export const REVIEW_SCREENS: Screen[] = [
   { name: 'sign-in', path: () => '/', ready: (page) => page.getByRole('heading', { name: 'Sign in to GatePass' }) },
+  { name: 'guide', path: () => '/#/help', ready: (page) => page.getByRole('heading', { name: 'How GatePass works', level: 1 }) },
+  { name: 'guide-signed-in', path: () => '/#/help', as: 'newcomer', ready: (page) => page.getByRole('button', { name: 'Explore a sample event' }) },
   { name: 'register', path: () => '/#/signup', ready: (page) => page.getByRole('button', { name: 'Create account' }) },
   { name: 'forgot', path: () => '/#/forgot', ready: (page) => page.getByRole('heading', { level: 1 }) },
   { name: 'reset', path: () => '/#/reset/review-not-a-real-token', ready: (page) => page.getByRole('heading', { level: 1 }) },

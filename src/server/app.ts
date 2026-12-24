@@ -5,7 +5,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { z } from 'zod';
 import { renderQr } from '../qr/renderer';
-import type { AccountUser, DesignConfig, EventPermission, SessionInfo } from '../shared/types';
+import type { AccountUser, DesignConfig, EventPermission, SampleEventResult, SessionInfo } from '../shared/types';
 import { SESSION_ABSOLUTE_MS } from './accounts';
 import { attendeeQuerySchema } from './assist';
 import { streamCsv } from './csv';
@@ -69,6 +69,7 @@ const eventFields = {
   design: designInput.optional()
 };
 const createEventSchema = z.strictObject({ ...eventFields, status: z.enum(['draft', 'active']).optional() });
+const sampleEventSchema = z.strictObject({ timeZone: timeZone.optional() });
 const updateEventSchema = z.strictObject({
   name: eventFields.name.optional(),
   venue: eventFields.venue,
@@ -647,6 +648,14 @@ export function createApp({
     const input = createEventSchema.parse(req.body);
     const event = service.createEvent({ ...input, design: input.design as Partial<DesignConfig> | undefined }, actor(res), ownerIdOf(res));
     res.status(201).json(service.getEvent(event.id, principalOf(res)));
+  });
+
+  // A ready-made event to explore: about 90 writes in one request, so limited per account.
+  app.post('/api/events/sample', requireAccount, requireEventCreation, limit(5, (_req, res) => `sample:${actor(res)}`), (req, res) => {
+    const { timeZone: zone } = sampleEventSchema.parse(req.body ?? {});
+    const setup = service.createSampleEvent(zone ?? 'UTC', actor(res), ownerIdOf(res));
+    const result: SampleEventResult = { event: service.getEvent(setup.eventId, principalOf(res)), tryScanner: setup.tryScanner, tryCodes: setup.tryCodes };
+    res.status(201).json(result);
   });
 
   app.get('/api/events/:eventId', requireAccount, requireEvent('view'), (req, res) => {

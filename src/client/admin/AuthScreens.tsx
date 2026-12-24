@@ -87,51 +87,8 @@ export function newPasswordErrors(password: string, confirm: string): { password
   return errors;
 }
 
-interface SignInProps {
-  demo: boolean;
-  signupAllowed: boolean;
-  /** The server can email reset links (self-service recovery). */
-  emailEnabled: boolean;
-  notice?: string;
-  onSignedIn: (session: SessionInfo) => void;
-}
-
-export function SignIn({ demo, signupAllowed, emailEnabled, notice, onSignedIn }: SignInProps) {
-  return (
-    <AuthLayout title="Sign in to GatePass" intro="Organizers and event managers sign in with their own account." demo={demo}>
-      {notice ? (
-        <p className="notice" role="status">
-          {notice}
-        </p>
-      ) : null}
-      <SignInForm onSignedIn={onSignedIn} />
-      <div className="login-foot stack-sm muted small">
-        {signupAllowed ? (
-          <p>
-            New to GatePass? <a href="#/signup">Create an account</a>
-          </p>
-        ) : (
-          <p>New accounts are by invitation. Ask your GatePass administrator for an invitation link.</p>
-        )}
-        {emailEnabled ? (
-          <p>
-            <a className="link-target" href="#/forgot">
-              Forgot your password?
-            </a>
-          </p>
-        ) : (
-          <p>Forgot your password? Ask your GatePass administrator to reset it.</p>
-        )}
-        <p>
-          Door staff: open <a href="/scan">the scanner</a> instead.
-        </p>
-      </div>
-    </AuthLayout>
-  );
-}
-
 /** Email and password; `fixedEmail` locks the address (accepting an invitation as an existing account). */
-function SignInForm({ onSignedIn, fixedEmail, submitLabel = 'Sign in' }: { onSignedIn: (session: SessionInfo) => void | Promise<void>; fixedEmail?: string; submitLabel?: string }) {
+export function SignInForm({ onSignedIn, fixedEmail, submitLabel = 'Sign in' }: { onSignedIn: (session: SessionInfo) => void | Promise<void>; fixedEmail?: string; submitLabel?: string }) {
   const [email, setEmail] = useState(fixedEmail ?? '');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');

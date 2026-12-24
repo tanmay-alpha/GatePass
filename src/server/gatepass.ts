@@ -39,6 +39,7 @@ import { AccessControl } from './policies';
 import { EventTemplates } from './templates';
 import { extractPassToken, generateToken, hashToken, isWellFormedToken } from './tokens';
 import { assertEventWritable, assertTimeZone, assertWindow, isoDate } from './values';
+import { buildSampleEvent, type SampleSetup } from './sample-event';
 
 export interface GatePassOptions {
   /** Base URL encoded into pass QR codes, without trailing slash. */
@@ -250,6 +251,20 @@ export class GatePass {
       if (ownerId) this.accounts.setOwnerInTransaction(id, ownerId, actor);
     });
     return this.getEvent(id);
+  }
+
+  /**
+   * A sample event already in progress, owned by `ownerId`, for exploring the dashboard and trying the
+   * door (src/server/sample-event.ts). Its history runs through a second service on this database with
+   * a simulated clock, because every write path stamps "now" and redemptions cannot be backdated later.
+   */
+  createSampleEvent(timeZone: string, actor: string, ownerId: string | null): SampleSetup {
+    const now = this.now();
+    let simulated = now;
+    const sim = new GatePass(this.db, { publicUrl: this.publicUrl, now: () => simulated, generateToken: this.newToken });
+    const setup = buildSampleEvent({ live: this, sim, setClock: (at) => (simulated = at), now, timeZone: assertTimeZone(timeZone), actor, ownerId });
+    this.audit(setup.eventId, actor, 'event.sample_created', setup.eventId, {});
+    return setup;
   }
 
   updateEvent(id: string, patch: EventPatch, actor: string): EventSummary {

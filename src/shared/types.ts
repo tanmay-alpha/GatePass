@@ -234,6 +234,23 @@ export interface ScannerEnrollment {
   expiresAt: string;
 }
 
+/** A pass in a sample event kept unused so the visitor can scan it and see a specific door verdict. */
+export interface SampleTryCode {
+  /** 8-character reference to type into the scanner's "Pass link or code" box. */
+  reference: string;
+  attendeeName: string;
+  /** The verdict the scanner shows for the first scan of this reference at the try-it device's gate. */
+  expect: 'admitted' | 'wrong_gate' | 'revoked';
+}
+
+/** POST /api/events/sample: a realistic event already in progress, plus what the visitor needs to try the door. */
+export interface SampleEventResult {
+  event: EventSummary;
+  /** One-time setup link for a scanner at the main entrance, meant to be opened in another browser tab. */
+  tryScanner: { setupUrl: string; expiresAt: string; gateName: string };
+  tryCodes: SampleTryCode[];
+}
+
 /** POST /api/events/:id/scanners, POST /api/scanners/:id/rotate */
 export interface ScannerSetupLink {
   scanner: Scanner;

@@ -13,6 +13,7 @@ const ACTION_LABEL: Record<string, string> = {
   'event.updated': 'Event updated',
   'event.status_changed': 'Event status changed',
   'event.cloned': 'Event cloned',
+  'event.sample_created': 'Sample event created',
   'passes.issued': 'Passes issued',
   'passes.imported': 'Passes imported',
   'passes.revoked': 'Passes revoked',

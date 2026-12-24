@@ -1,0 +1,123 @@
+/* ---------------------------------------------------------------------------
+   Signed-out front page, the "How it works" guide, the sample event's scanner
+   walkthrough and the first-run sample card. Tokens come from styles.css.
+   --------------------------------------------------------------------------- */
+
+.landing { min-height: 100vh; display: flex; flex-direction: column; }
+.landing > .demo-banner { justify-content: center; }
+
+.landing-nav {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  min-height: var(--topbar-h); padding: 0 max(var(--space-4), calc((100vw - 1120px) / 2));
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+}
+.landing-nav-links { display: flex; align-items: center; gap: var(--space-1); }
+.landing-nav-links a[aria-current='page'] { background: var(--surface-selected); color: var(--fg); }
+
+.landing-main { flex: 1; width: min(1120px, 100%); margin: 0 auto; padding: var(--space-7) var(--space-4) var(--space-7); display: grid; gap: 72px; }
+.landing-main:focus { outline: none; }
+
+.landing-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); font-weight: 500; color: var(--accent-text);
+}
+.landing-lead { font-size: var(--text-md); line-height: 1.6; color: var(--fg-2); max-width: 62ch; }
+
+/* Hero: pitch on the left, sign-in on the right; stacked on narrow screens. */
+.landing-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 380px); gap: var(--space-7); align-items: center; }
+.landing-pitch { display: grid; gap: var(--space-4); align-content: start; }
+.landing-pitch h1 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 16ch; }
+.landing-pitch > .muted { max-width: 60ch; }
+.btn-lg { min-height: var(--touch); padding: 0 18px; font-size: var(--text-md); }
+.landing-signin { gap: var(--space-3); padding: 28px; box-shadow: var(--shadow-pop); }
+.landing-signin h2 { font-size: var(--text-lg); }
+.landing-server { padding: var(--space-3); }
+
+/* Sections */
+.landing-section { display: grid; gap: var(--space-5); }
+.landing-section-head { display: grid; gap: 6px; }
+.landing-section-head h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -0.02em; }
+
+.landing-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.landing-step { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5) var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.landing-step h3 { font-size: var(--text-md); }
+.landing-step-n { color: var(--muted); font-weight: 500; }
+.landing-step-icon {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--radius-sm);
+  background: var(--accent-bg); color: var(--accent-text);
+}
+.landing-step p, .landing-role p { line-height: 1.55; }
+
+/* At the door: copy beside three example verdicts in the scanner's own colours. */
+.landing-door { grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); align-items: center; gap: var(--space-7); }
+.landing-door-copy { display: grid; gap: var(--space-3); }
+.landing-door-copy p { line-height: 1.6; }
+.verdict-demo { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.verdict-demo-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius); color: #fff; }
+.verdict-demo-item > span { display: grid; gap: 2px; }
+.verdict-demo-title { font-weight: 650; font-size: var(--text-md); }
+.verdict-demo-detail { font-size: var(--text-sm); opacity: 0.92; }
+.verdict-demo-admit { background: var(--verdict-admit); }
+.verdict-demo-warn { background: var(--verdict-warn); }
+.verdict-demo-deny { background: var(--verdict-deny); }
+
+.landing-roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.landing-role { gap: var(--space-2); }
+.landing-role-where { color: var(--accent-text); font-weight: 500; }
+
+.landing-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+.landing-feature { display: flex; gap: var(--space-3); align-items: flex-start; }
+.landing-feature > span:last-child { display: grid; gap: 2px; }
+.landing-feature-icon { color: var(--ok); margin-top: 2px; }
+.landing-feature-text { line-height: 1.5; }
+
+.landing-cta {
+  display: grid; justify-items: center; text-align: center; gap: var(--space-3); padding: var(--space-7) var(--space-5);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.landing-cta h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -0.02em; }
+.landing-cta .actions { justify-content: center; }
+
+.landing-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4);
+  padding: var(--space-5) max(var(--space-4), calc((100vw - 1120px) / 2)); border-top: 1px solid var(--border);
+}
+
+/* Guide (#/help), signed out and in. */
+.guide { display: grid; gap: var(--space-6); max-width: 820px; }
+.guide h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); letter-spacing: -0.025em; }
+.guide-section { display: grid; gap: var(--space-3); }
+.guide-section h2 { font-size: var(--text-lg); }
+.guide-steps { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-2); line-height: 1.6; }
+.guide-steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.guide-faq { margin: 0; display: grid; gap: var(--space-1); }
+.guide-faq dt { font-weight: 600; margin-top: var(--space-3); }
+.guide-faq dt:first-child { margin-top: 0; }
+.guide-faq dd { margin: 0; color: var(--fg-2); line-height: 1.6; }
+.guide .table-wrap { border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.guide td { vertical-align: top; }
+
+/* Sample event: scanner walkthrough under the event summary. */
+.try-scanner { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--accent-bg) 45%, var(--surface)); }
+.try-scanner-head { display: flex; gap: var(--space-3); align-items: flex-start; }
+.try-scanner-head h2 { font-size: var(--text-md); }
+.try-scanner .guide-steps .btn { vertical-align: middle; }
+.try-scanner-codes { margin-top: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.try-scanner-ref { font-family: var(--mono); font-size: var(--text-base); padding: 2px 6px; border-radius: var(--radius-xs); background: var(--surface-2); user-select: all; }
+
+/* First run: the sample event offered before the three manual steps. */
+.first-run-sample { flex-direction: row; align-items: center; gap: var(--space-4); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.first-run-sample h2 { font-size: var(--text-md); }
+
+@media (max-width: 960px) {
+  .landing-hero, .landing-door { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .landing-signin { width: min(440px, 100%); }
+  .landing-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing-roles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .landing-main { padding-top: var(--space-6); gap: 56px; }
+  .landing-steps, .landing-features { grid-template-columns: minmax(0, 1fr); }
+  .landing-nav-scanner { display: none; }
+  .first-run-sample { flex-direction: column; align-items: stretch; }
+  .landing-footer { flex-direction: column; }
+}

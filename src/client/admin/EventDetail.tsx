@@ -1,5 +1,5 @@
 import { Calendar, MapPin, Users } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { EventSummary } from '../../shared/types';
 import { Stat, ToneBadge } from '../ui';
 import { formatRangeInZone } from '../time';
@@ -32,9 +32,11 @@ interface Props {
   onChanged: () => Promise<void>;
   /** Reloads the event list and opens another event (after cloning). */
   onOpenEvent: (eventId: string) => Promise<void>;
+  /** Walkthrough shown under the event summary on every tab (the sample event's scanner tryout). */
+  guide?: ReactNode;
 }
 
-export function EventDetail({ event, tab: requestedTab, onTab, onChanged, onOpenEvent }: Props) {
+export function EventDetail({ event, tab: requestedTab, onTab, onChanged, onOpenEvent, guide }: Props) {
   const tabs = EVENT_TABS.filter((item) => item.id !== 'audit' || can(event, 'audit'));
   const tab = tabs.some((item) => item.id === requestedTab) ? requestedTab : 'operations';
   const tabList = useRef<HTMLDivElement>(null);
@@ -126,6 +128,7 @@ export function EventDetail({ event, tab: requestedTab, onTab, onChanged, onOpen
         </div>
       </section>
 
+      {guide}
       {needsSetup(event) ? <SetupChecklist event={event} onGo={go} /> : null}
 
       <div ref={tabList} className="tabs" role="tablist" aria-label="Event sections" onKeyDown={onTabKey}>

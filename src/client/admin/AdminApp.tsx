@@ -1,12 +1,15 @@
-import { Plus, ScanLine, ShieldCheck } from 'lucide-react';
+import { CircleHelp, Plus, ScanLine, ShieldCheck } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AccountUser, EventSummary, SecurityNotice, SessionInfo } from '../../shared/types';
+import type { AccountUser, EventSummary, SampleEventResult, SecurityNotice, SessionInfo } from '../../shared/types';
 import { api, ApiError, WAKING_MESSAGE } from '../api';
 import { EmptyState, ErrorNote, SectionHead, ToneBadge, errorMessage, formatShortDateTime } from '../ui';
-import { formatDateInZone } from '../time';
+import { browserTimeZone, formatDateInZone } from '../time';
 import { AccountMenu } from './AccountMenu';
 import { CurrentUserContext } from './current-user';
-import { AuthLayout, ForgotPassword, InvitePage, ResetPassword, SignIn, SignUp, WAKE_TIMEOUT_MS } from './AuthScreens';
+import { AuthLayout, ForgotPassword, InvitePage, ResetPassword, SignUp, WAKE_TIMEOUT_MS } from './AuthScreens';
+import { HowItWorks, PublicGuide } from './HowItWorks';
+import { Landing } from './Landing';
+import { loadTryInfo, saveTryInfo, TryScanner, tryInfoFrom, type TryInfo } from './TryScanner';
 import { DemoBanner } from './DemoBanner';
 import { EVENT_TABS, EventDetail, type EventTab } from './EventDetail';
 import { EventForm } from './EventForm';
@@ -29,6 +32,7 @@ type Boot = { state: 'loading'; slow: boolean } | { state: 'error'; message: str
 
 type Route =
   | { kind: 'events'; eventId: string | null; tab: EventTab }
+  | { kind: 'help' }
   | { kind: 'platform' }
   | { kind: 'invite'; token: string }
   | { kind: 'reset'; token: string }
@@ -36,13 +40,14 @@ type Route =
   | { kind: 'forgot' };
 
 /**
- * `#/events/<id>[/<tab>]`, `#/platform`, `#/invite/<token>`, `#/reset/<token>`,
- * `#/signup`, `#/forgot`; anything else is the event list. Unknown tabs fall back to Operations.
+ * `#/events/<id>[/<tab>]`, `#/help`, `#/platform`, `#/invite/<token>`, `#/reset/<token>`,
+ * `#/signup`, `#/forgot`; anything else is the event list (the front page when signed out). Unknown tabs fall back to Operations.
  */
 function routeFromHash(): Route {
   const hash = window.location.hash;
   const token = /^#\/(invite|reset)\/([\w-]+)$/.exec(hash);
   if (token) return { kind: token[1] as 'invite' | 'reset', token: token[2] };
+  if (hash === '#/help') return { kind: 'help' };
   if (hash === '#/platform') return { kind: 'platform' };
   if (hash === '#/signup') return { kind: 'signup' };
   if (hash === '#/forgot') return { kind: 'forgot' };
@@ -69,12 +74,21 @@ export function AdminApp() {
   );
 }
 
+/** A warm server answers well within this; past it, show the front page instead of a loader while the demo backend wakes. */
+const REVEAL_LANDING_MS = 700;
+
 function AdminRoot() {
   const [boot, setBoot] = useState<Boot>({ state: 'loading', slow: false });
   const [attempt, setAttempt] = useState(0);
   const [route, setRoute] = useState<Route>(routeFromHash);
   const [notice, setNotice] = useState('');
+  const [revealLanding, setRevealLanding] = useState(false);
   const notify = useToast();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setRevealLanding(true), REVEAL_LANDING_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const onHash = () => setRoute(routeFromHash());
@@ -87,16 +101,18 @@ function AdminRoot() {
     let live = true;
     setBoot({ state: 'loading', slow: false });
     const options = { timeoutMs: WAKE_TIMEOUT_MS, onSlow: () => live && setBoot((current) => (current.state === 'loading' ? { state: 'loading', slow: true } : current)) };
+    // Someone may sign in on the front page before this answers: their session wins over the "signed out" read here.
     Promise.all([api<Health>('/api/health', options), loadSession(options)])
-      .then(([health, session]) => live && setBoot({ state: 'ready', health, session }))
-      .catch((err) => live && setBoot({ state: 'error', message: errorMessage(err) }));
+      .then(([health, session]) => live && setBoot((current) => ({ state: 'ready', health, session: (current.state === 'ready' && current.session) || session })))
+      .catch((err) => live && setBoot((current) => (current.state === 'ready' && current.session ? current : { state: 'error', message: errorMessage(err) })));
     return () => {
       live = false;
     };
   }, [attempt]);
 
   const setSession = useCallback((session: SessionInfo | null) => {
-    setBoot((current) => (current.state === 'ready' ? { ...current, session } : current));
+    // Signed in before the health check answered: assume nothing optional (no sign-up, no email) until it does.
+    setBoot((current) => (current.state === 'ready' ? { ...current, session } : session ? { state: 'ready', health: { signup: false }, session } : current));
     if (session) setNotice('');
   }, []);
 
@@ -123,6 +139,19 @@ function AdminRoot() {
     setNotice('You are signed out.');
   }, [notify, setSession]);
 
+  const signedIn = (session: SessionInfo) => {
+    setSession(session);
+    if (route.kind === 'signup') window.location.hash = '/';
+  };
+
+  // The front page and guide need no server: show them while a sleeping demo backend wakes, with its status beside sign-in.
+  const publicRoute = route.kind === 'events' || route.kind === 'help';
+  if (boot.state !== 'ready' && publicRoute && (revealLanding || boot.state === 'error')) {
+    if (route.kind === 'help') return <PublicGuide demo={false} />;
+    const server =
+      boot.state === 'error' ? { state: 'error' as const, message: boot.message, onRetry: () => setAttempt((value) => value + 1) } : { state: boot.slow ? ('waking' as const) : ('connecting' as const) };
+    return <Landing demo={false} server={server} notice={notice} onSignedIn={signedIn} />;
+  }
   if (boot.state === 'loading') {
     return (
       <AuthLayout title="Opening GatePass" demo={false}>
@@ -145,10 +174,6 @@ function AdminRoot() {
 
   const demo = boot.health.demo === true;
   const user = boot.session?.user ?? null;
-  const signedIn = (session: SessionInfo) => {
-    setSession(session);
-    if (route.kind === 'signup') window.location.hash = '/';
-  };
 
   if (route.kind === 'invite') {
     return (
@@ -181,7 +206,8 @@ function AdminRoot() {
   if (!user) {
     if (route.kind === 'signup' && boot.health.signup) return <SignUp demo={demo} onSignedIn={signedIn} />;
     if (route.kind === 'forgot') return <ForgotPassword demo={demo} emailEnabled={boot.health.email === true} />;
-    return <SignIn demo={demo} signupAllowed={boot.health.signup} emailEnabled={boot.health.email === true} notice={notice} onSignedIn={signedIn} />;
+    if (route.kind === 'help') return <PublicGuide demo={demo} />;
+    return <Landing demo={demo} server={{ state: 'ready', signup: boot.health.signup, email: boot.health.email === true }} notice={notice} onSignedIn={signedIn} />;
   }
   return (
     <CurrentUserContext.Provider value={user}>
@@ -207,6 +233,13 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
   const [error, setError] = useState('');
   const isPlatformAdmin = user.platformRole === 'platform_admin';
   const eventRoute = route.kind === 'events' ? route : null;
+  const notify = useToast();
+  const [sampleBusy, setSampleBusy] = useState(false);
+  const [tryIt, setTryIt] = useState<Record<string, TryInfo>>(loadTryInfo);
+  const updateTryIt = (next: Record<string, TryInfo>) => {
+    setTryIt(next);
+    saveTryInfo(next);
+  };
 
   // Overlapping reloads: only the latest request's answer is applied, so an older response never overwrites a newer one.
   const eventsRequest = useRef(0);
@@ -229,6 +262,22 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
   function navigate(eventId: string, tab: EventTab = 'operations') {
     setCreating(false);
     window.location.hash = tab === 'operations' ? `/events/${eventId}` : `/events/${eventId}/${tab}`;
+  }
+
+  async function createSample() {
+    setSampleBusy(true);
+    try {
+      // About 90 writes on the server; a just-woken demo backend can be slow, so allow more than the default.
+      const sample = await adminApi<SampleEventResult>('/api/events/sample', { body: { timeZone: browserTimeZone() }, timeoutMs: 60_000 });
+      updateTryIt({ ...tryIt, [sample.event.id]: tryInfoFrom(sample) });
+      await loadEvents();
+      navigate(sample.event.id);
+      notify('Sample event created: try the door scanner');
+    } catch (err) {
+      notify(`Could not create the sample event: ${errorMessage(err)}`, 'bad');
+    } finally {
+      setSampleBusy(false);
+    }
   }
 
   const selected = events?.find((event) => event.id === eventRoute?.eventId) ?? null;
@@ -256,6 +305,8 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
         />
       </section>
     );
+  } else if (route.kind === 'help') {
+    content = <HowItWorks onCreateSample={canCreate ? () => void createSample() : undefined} sampleBusy={sampleBusy} />;
   } else if (route.kind === 'platform') {
     content = isPlatformAdmin ? (
       <PlatformPage user={user} />
@@ -278,6 +329,17 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
           await loadEvents();
           navigate(eventId);
         }}
+        guide={
+          tryIt[selected.id] ? (
+            <TryScanner
+              eventId={selected.id}
+              info={tryIt[selected.id]}
+              timeZone={selected.timeZone}
+              onOpened={() => updateTryIt({ ...tryIt, [selected.id]: { ...tryIt[selected.id], setupUrl: undefined, opened: true } })}
+              onDismiss={() => updateTryIt(Object.fromEntries(Object.entries(tryIt).filter(([eventId]) => eventId !== selected.id)))}
+            />
+          ) : null
+        }
       />
     );
   } else if (missing && !(recheck?.eventId === missing && recheck.done)) {
@@ -298,7 +360,7 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
       </section>
     );
   } else if (events !== null) {
-    content = <EventsOverview events={events} canCreate={canCreate} onCreate={() => setCreating(true)} />;
+    content = <EventsOverview events={events} canCreate={canCreate} onCreate={() => setCreating(true)} onCreateSample={() => void createSample()} sampleBusy={sampleBusy} />;
   } else content = null;
 
   return (
@@ -324,6 +386,9 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
               <ShieldCheck size={15} aria-hidden /> <span className="topbar-label">Platform</span>
             </a>
           ) : null}
+          <a className="btn btn-ghost btn-small" href="#/help" aria-current={route.kind === 'help' ? 'page' : undefined}>
+            <CircleHelp size={15} aria-hidden /> <span className="topbar-label">How it works</span>
+          </a>
           <a className="btn btn-ghost btn-small" href="/scan">
             <ScanLine size={15} aria-hidden /> <span className="topbar-label">Scanner</span>
           </a>
