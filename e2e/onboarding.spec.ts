@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { localInput, signUp } from './support';
 
-test('a first-time organiser is guided from a new event to "Ready for doors"', async ({ page, request }) => {
+test('a first-time organizer is guided from a new event to "Ready for doors"', async ({ page, request }) => {
   await signUp(page);
   await page.getByRole('complementary', { name: 'Events' }).getByRole('button', { name: 'New event' }).click();
 

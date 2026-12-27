@@ -41,6 +41,22 @@ function versionFile(): Plugin {
   };
 }
 
+/** Inter at a fixed address (dist/client/fonts/) for the server-rendered pass page, which cannot know hashed names. Client build only. */
+function passPageFont(): Plugin {
+  let ssr = false;
+  return {
+    name: 'gatepass-pass-page-font',
+    apply: 'build',
+    configResolved(config) {
+      ssr = Boolean(config.build.ssr);
+    },
+    generateBundle() {
+      if (ssr) return;
+      this.emitFile({ type: 'asset', fileName: 'fonts/inter-latin.woff2', source: readFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') });
+    }
+  };
+}
+
 /** The line in public/sw.js that the build replaces with the scanner's precache list. */
 const PRECACHE_MARKER = 'const PRECACHE = [];';
 
@@ -90,7 +106,7 @@ function scannerPrecache(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), versionFile(), scannerPrecache()],
+  plugins: [react(), versionFile(), passPageFont(), scannerPrecache()],
   server: {
     port: Number(process.env.WEB_PORT || 5173),
     proxy: {

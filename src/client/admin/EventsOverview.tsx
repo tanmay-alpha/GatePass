@@ -48,7 +48,7 @@ export function EventsOverview({ events, canCreate, onCreate, onCreateSample, sa
               <div className="stack-sm grow">
                 <h2 id="sample-title">Explore a sample event</h2>
                 <p className="muted small">
-                  “Harbour Lights Festival”, two hours into the evening: 48 guests, two gates, a VIP group and live check-ins on the dashboard. A short
+                  “Harbour Lights Festival”, open for two hours: 48 guests, two gates, a VIP group and live check-ins on the dashboard. A short
                   walkthrough lets you scan a pass from a second browser tab.
                 </p>
               </div>

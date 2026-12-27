@@ -100,10 +100,10 @@ export function Landing({ demo, server, notice, onSignedIn }: LandingProps) {
               Name, venue and opening hours. Add gates and optional rules such as “VIP passes use the side door” or “early entry until 7 pm”.
             </Step>
             <Step n={2} icon={<QrCode size={20} aria-hidden />} title="Give every guest a pass">
-              Type names or import a spreadsheet. Each guest gets a personal link with a QR code — send it, email it, or print badges.
+              Type names or import a spreadsheet. Each guest gets a personal link with a QR code to send, or a badge you print.
             </Step>
             <Step n={3} icon={<ScanLine size={20} aria-hidden />} title="Scan at the door">
-              Open a one-time setup link on any phone. Staff point the camera at the pass and get a full-screen answer in under a second.
+              Open a one-time setup link on any phone. Staff point the camera at the pass and get a clear, full-screen answer.
             </Step>
             <Step n={4} icon={<Activity size={20} aria-hidden />} title="Watch it live">
               See who is in, at which gate, how full each group is, and alerts for suspicious scans. Export attendance when you are done.
@@ -146,7 +146,7 @@ export function Landing({ demo, server, notice, onSignedIn }: LandingProps) {
           <SectionTitle id="safety-title" eyebrow="Built for real doors" title="What GatePass takes care of" />
           <ul className="landing-features">
             <Feature icon={<ShieldCheck size={18} aria-hidden />} title="Single use, enforced by the database">
-              Retries after a dropped connection are recognised, so a pass is never counted twice.
+              Retries after a dropped connection are recognized, so a pass is never counted twice.
             </Feature>
             <Feature icon={<DoorOpen size={18} aria-hidden />} title="Gates, time slots and capacity">
               Limit groups to certain doors and hours, cap a group or the whole venue.
@@ -195,7 +195,7 @@ function ServerNote({ server }: { server: ServerState }) {
   if (server.state === 'error') {
     return (
       <div className="stack-sm">
-        <ErrorNote message={`The server is not answering: ${server.message}`} />
+        <ErrorNote message={server.message} />
         <button type="button" className="btn btn-secondary btn-small" onClick={server.onRetry}>
           Try again
         </button>

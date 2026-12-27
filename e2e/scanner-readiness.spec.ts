@@ -305,7 +305,7 @@ test.describe('installable scanner (service worker allowed)', () => {
       await context.setOffline(true);
       await page.getByRole('button', { name: 'Test camera' }).click();
       await expect(check(page, 'diagnostic')).toContainText('Passed', { timeout: 20_000 });
-      await expect(page.getByText(/^Decoder: (native|wasm)$/)).toBeVisible();
+      await expect(page.getByText(/^QR reader: (built into this browser|included with GatePass)$/)).toBeVisible();
       expect(sent).toEqual([]);
       await context.close();
     } finally {

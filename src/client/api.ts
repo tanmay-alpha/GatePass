@@ -104,7 +104,12 @@ export function api<T>(path: string, init: ApiInit = {}): Promise<T> {
       // A proxy error page is not JSON; the status code still tells the story.
     }
     if (!response.ok) {
-      const message = data && typeof data === 'object' && 'error' in data && typeof data.error === 'string' ? data.error : `Request failed (${response.status})`;
+      const message =
+        data && typeof data === 'object' && 'error' in data && typeof data.error === 'string'
+          ? data.error
+          : response.status >= 500
+            ? 'The server is not available right now. Try again in a minute.'
+            : `The server refused the request (error ${response.status}).`;
       throw new ApiError(response.status, message, parseRetryAfter(response));
     }
     return data as T;
@@ -121,7 +126,7 @@ export function renderQrObjectUrl(data: string, config: unknown, file: 'svg' | '
       body: JSON.stringify({ data, file, size: 400, config }),
       signal
     });
-    if (!response.ok) throw new ApiError(response.status, response.status === 401 ? 'Sign in again to render QR codes' : 'QR render failed');
+    if (!response.ok) throw new ApiError(response.status, response.status === 401 ? 'Sign in again to show QR codes.' : 'The QR code could not be created. Try again.');
     return URL.createObjectURL(await response.blob());
   });
 }

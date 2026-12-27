@@ -172,6 +172,16 @@ describe('vercel.mjs environment policy', () => {
     }
   });
 
+  it('answers a missing build file with 404 instead of the page, which a browser would refuse to run as a script', () => {
+    for (const env of [{ VERCEL_ENV: 'production', GATEPASS_BACKEND_ORIGIN: PROD_ORIGIN }, { VERCEL_ENV: 'preview' }]) {
+      const routes = loaded(env).routes;
+      const afterFiles = routes.slice(routes.findIndex((route) => route.handle === 'filesystem') + 1);
+      const first = (path: string) => afterFiles.find((route) => route.src !== undefined && new RegExp(`^${route.src}$`).test(path));
+      expect(first('/assets/index-old.js')).toMatchObject({ status: 404 });
+      expect(first('/scan')).toMatchObject({ dest: '/index.html' });
+    }
+  });
+
   it('serves the scanner service worker and manifest for revalidation, without Service-Worker-Allowed', () => {
     const expected: Record<string, Record<string, string>> = {
       '/sw.js': { 'Cache-Control': 'no-cache', 'Content-Type': 'text/javascript; charset=utf-8' },

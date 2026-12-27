@@ -238,7 +238,7 @@ test('a device revoked mid-session is signed out at its next server answer (401)
 
   await expect(page.getByRole('heading', { name: 'GatePass scanner' })).toBeVisible();
   await expect(page.getByLabel('Setup link or code')).toBeVisible();
-  await expect(page.getByText('This device was revoked by the organiser. Ask for a new setup link.')).toBeVisible();
+  await expect(page.getByText('This device was revoked by the organizer. Ask for a new setup link.')).toBeVisible();
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('gatepass.scannerKey'))).toBeNull();
   expect(await serverStatus(page, door, door.passes[0].id)).toBe('active');
@@ -254,7 +254,7 @@ test('a device revoked while the phone was locked is signed out as soon as it is
 
   // Unlocking the screen or switching back to the app fires visibilitychange; the next heartbeat would be up to a minute away.
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.getByText('This device was revoked by the organiser. Ask for a new setup link.')).toBeVisible();
+  await expect(page.getByText('This device was revoked by the organizer. Ask for a new setup link.')).toBeVisible();
   await expect(page.getByLabel('Setup link or code')).toBeVisible();
   expect(sent).toEqual([]);
 });

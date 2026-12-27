@@ -110,7 +110,7 @@ describe('built-in templates', () => {
       passCount: 0,
       scannerCount: 0
     });
-    expect(created.design).toEqual(normalizeDesignConfig(designPresets.find((p) => p.name === 'CompleteTech')!.config));
+    expect(created.design).toEqual(normalizeDesignConfig(designPresets.find((p) => p.name === 'Easy')!.config));
     const gates = (await alice.send('get', `/api/events/${created.id}/gates`).expect(200)).body as Array<{ id: string; name: string }>;
     const policies = (await alice.send('get', `/api/events/${created.id}/policies`).expect(200)).body as Array<{ name: string; opensAt: string; closesAt: string | null; gateIds: string[] }>;
     const vip = policies.find((p) => p.name === 'Speakers/VIP')!;

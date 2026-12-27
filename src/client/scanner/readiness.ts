@@ -55,7 +55,7 @@ export const SLOW_PROBE_MS = 1500;
 export const CLOCK_SKEW_WARN_MS = 2 * 60_000;
 
 export const DIAGNOSTIC_WHERE =
-  'Open the camera test code on a second screen or on paper (organiser: event page → Access → Camera test code) and hold it in front of this camera.';
+  'Open the camera test code on a second screen or on paper (organizer: event page → Access → Camera test code) and hold it in front of this camera.';
 
 const STATUS_PROBLEM: Record<Exclude<EventStatus, 'active'>, string> = {
   draft: 'The event is still a draft: every pass is refused.',
@@ -99,7 +99,7 @@ export function readinessItems({ session, online, probe, camera, diagnostic, now
     label: 'Event and gate',
     state: 'info',
     detail: `${session.event.name}${session.event.venue ? `, ${session.event.venue}` : ''} — ${session.gate ? `admits at the ${session.gate.name} gate` : 'admits at every gate'}.`,
-    guidance: 'Check this is your event and door. If not, ask the organiser for the setup link of the right device.'
+    guidance: 'Check this is your event and door. If not, ask the organizer for the setup link of the right device.'
   });
 
   if (!online) {
@@ -171,7 +171,7 @@ export function readinessItems({ session, online, probe, camera, diagnostic, now
 
   const entry = entryWindow(session.event, serverNow);
   if (entry.state === 'closed') {
-    items.push({ id: 'window', label: 'Entry open', state: 'fail', detail: STATUS_PROBLEM[entry.status], guidance: 'Ask the organiser to open check-in for this event.' });
+    items.push({ id: 'window', label: 'Entry open', state: 'fail', detail: STATUS_PROBLEM[entry.status], guidance: 'Ask the organizer to open check-in for this event.' });
   } else if (entry.state === 'early') {
     items.push({
       id: 'window',
@@ -186,14 +186,14 @@ export function readinessItems({ session, online, probe, camera, diagnostic, now
       label: 'Entry open',
       state: 'fail',
       detail: `Entry closed at ${formatEventTime(entry.closedAt, zone, new Date(serverNow))}.`,
-      guidance: 'Every pass is refused as too late. Ask the organiser to extend the event if entry should still be open.'
+      guidance: 'Every pass is refused as too late. Ask the organizer to extend the event if entry should still be open.'
     });
   } else {
     items.push({
       id: 'window',
       label: 'Entry open',
       state: 'ok',
-      detail: `Accepting entry until ${formatEventTime(entry.closesAt, zone, new Date(serverNow))}. Ticket types can have their own entry times.`
+      detail: `Accepting entry until ${formatEventTime(entry.closesAt, zone, new Date(serverNow))}. Some passes can have their own entry times.`
     });
   }
 

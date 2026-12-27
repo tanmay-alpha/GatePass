@@ -180,7 +180,7 @@ export const templates: Array<{ name: string; config: DesignConfig }> = [
     }
   },
   {
-    name: 'Youtube',
+    name: 'YouTube',
     config: {
       ...defaultDesignConfig,
       body: 'circle',

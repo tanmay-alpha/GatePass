@@ -87,7 +87,7 @@ Scanner keys in the API and process tests come from the one-time enrollment rout
 | | `tests/database.test.ts`: "allows at most one redemption row per pass" | unit (schema) | V |
 | | `tests/database.test.ts`: "admits a pass once when a second connection redeems it too" | API (two connections) | V |
 | | `tests/invariants.test.ts`: "makes an admission permanent: UPDATE and DELETE on redemptions abort and leave the row as it was" (DB-04) | unit (schema) | V |
-| | `e2e/admission.spec.ts`: "organiser configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" | e2e | E |
+| | `e2e/admission.spec.ts`: "organizer configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" | e2e | E |
 | Simultaneous scans of one pass | `tests/concurrency.test.ts`: "%i simultaneous redemptions of one pass" › "admits exactly once, persists one redemption, and yields a linearizable history" (2, 25 and 100 threads) | concurrency | C. At 100 threads some attempts exceeded `busy_timeout` and failed closed (`busy`, HTTP 503 at the API); none admitted. |
 | | `tests/database.test.ts`: "admits exactly one of 8 simultaneous redemptions of one pass" | concurrency | V |
 | | `tests/redemption.test.ts`: "admits exactly one of 25 concurrent HTTP scans of the same pass" | API | V |
@@ -100,7 +100,7 @@ Scanner keys in the API and process tests come from the one-time enrollment rout
 | | `tests/policies-api.test.ts`: "stops at capacity under 30 concurrent HTTP scans of different passes"; "a pass denied for capacity does not consume it and can be retried after capacity grows"; "refuses to lower capacity below admissions already made" | API | V |
 | | `tests/product-api.test.ts`: "enforces an event-wide capacity across policies and refuses lowering it below admissions" | API | V |
 | | `tests/admission.test.ts`: "reports a full policy with its capacity"; "enforces the event-wide capacity at the equality boundary, after the policy limit" | unit | V |
-| | `e2e/admission.spec.ts`: "organiser configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" | e2e | E |
+| | `e2e/admission.spec.ts`: "organizer configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" | e2e | E |
 | | `tests/invariants.test.ts`: "a redeem transaction that fails after claiming capacity" › "fails closed when %s fails: 5xx, never admitted, no counter or row changed" (three injected failures; policy and event counters stay as they were) | API | V |
 | Scanner of another event cannot admit | `tests/redemption.test.ts`: "does not admit or reveal a pass from another event" | API | V |
 | | `tests/concurrency.test.ts`: "keeps overlapping events isolated: each event admits only its own passes" | concurrency | C |
@@ -199,7 +199,7 @@ Not covered by a named test: a platform admin attempting event writes (only read
 | | `tests/account-recovery.test.ts`: "answers the same for known and unknown addresses, emails only real active accounts, and limits requests per address"; "omits the link when the provider accepted the email, and a new link replaces the old one"; "reports refusals and timeouts as failures without logging the recipient or key" | API | V |
 | | `tests/vercel-config.test.ts`: "builds a static-only preview with a 503 backend route and no production secret" | unit | V, P |
 | XSS and injection | `tests/redemption.test.ts`: "escapes attendee and event names" | API | V |
-| | `tests/pass-page.test.ts`: "escapes organiser- and attendee-controlled text"; "has no scripts and renders a not-found page" | unit | V |
+| | `tests/pass-page.test.ts`: "escapes organizer- and attendee-controlled text"; "has no scripts and renders a not-found page" | unit | V |
 | | `tests/security.test.ts`: "rejects SVG attribute injection and unsafe logo references"; "drops unknown keys so arbitrary client data is never persisted" | unit | V |
 | | `tests/security-api.test.ts`: "sends security headers and disables caching on API responses" (CSP) | API | V |
 | | CSV formula injection: `tests/csv.test.ts`: "neutralises spreadsheet formulas in attendee-controlled cells"; `tests/product-api.test.ts`: "exports attendance with formula injection neutralised and records the download" | unit, API | V |
@@ -210,7 +210,7 @@ Not covered by a named test: a platform admin attempting event writes (only read
 | | `tests/accounts-api.test.ts`: "ends sessions on sign-out, after 24 h idle and after 7 days regardless of activity"; "ends every other session when the password changes" | API | V |
 | | `tests/product-api.test.ts`: "never puts the device key in the setup link; the link works exactly once"; "lets exactly one of two racing devices claim a link"; "refuses expired, superseded and revoked links, and audits the enrollment" | API | V |
 | | `tests/account-recovery.test.ts`: "cancels a reset link the provider did not accept"; "disabling an administrator cancels the reset links, renewed invitations and scanner setup links they still hold (SR-03)" | API | V |
-| | `e2e/admission.spec.ts`: "organiser configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" (opening a second setup link on a set-up device asks "Replace this scanner's setup?") | e2e | E |
+| | `e2e/admission.spec.ts`: "organizer configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" (opening a second setup link on a set-up device asks "Replace this scanner's setup?") | e2e | E |
 | Proxy-header spoofing | `tests/security-api.test.ts`: "ignores spoofed X-Forwarded-For when no proxy is trusted"; "rate-limits by the CDN-provided client IP, not by spoofable X-Forwarded-For"; "refuses requests without the origin secret when a CDN fronts the API"; "rejects configuration that would trust spoofed forwarding headers" | API | V |
 | | `tests/invariants.test.ts`: "throttles failed authentication by the last x-vercel-forwarded-for entry, which the CDN appended" (SEC-03) | API | V |
 | | `tests/vercel-config.test.ts`: "proxies /api and /p in production with the ORIGIN_SECRET transform" | unit | V |
@@ -251,13 +251,13 @@ Locally the server runs with `TRUST_PROXY=loopback` and each Playwright project 
 
 | Spec: test | chromium | firefox | webkit | mobile-chrome (Pixel 7) |
 | --- | --- | --- | --- | --- |
-| `e2e/onboarding.spec.ts`: "a first-time organiser is guided from a new event to \"Ready for doors\"" | Pass | Pass | Pass | Pass |
-| `e2e/admission.spec.ts`: "organiser configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" (includes the "Replace this scanner's setup?" confirmation) | Pass | Pass | Pass | not run |
+| `e2e/onboarding.spec.ts`: "a first-time organizer is guided from a new event to \"Ready for doors\"" | Pass | Pass | Pass | Pass |
+| `e2e/admission.spec.ts`: "organizer configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full" (includes the "Replace this scanner's setup?" confirmation) | Pass | Pass | Pass | not run |
 | `e2e/admission.spec.ts`: "revoked passes and revoked scanner devices are refused at the door" | Pass | Pass | Pass | not run |
 | `e2e/admission.spec.ts`: "expired passes are refused once their expiry passes, and the pass page says so" | Pass | Pass | Pass | not run |
 | `e2e/accounts.spec.ts`: "owner invites a manager who can issue passes but not manage the team or export" (includes sign-out) | Pass | Pass | Pass | not run |
 | `e2e/accounts.spec.ts`: "CSV import previews rejected duplicates, and the attendance export lists the admitted attendee" | Pass | Pass | Pass | not run |
-| `e2e/journey.spec.ts`: "organiser sets up an event in the UI; a phone admits by the printed reference; dashboard and pass page agree" | Pass | Pass | Pass | not run |
+| `e2e/journey.spec.ts`: "organizer sets up an event in the UI; a phone admits by the printed reference; dashboard and pass page agree" | Pass | Pass | Pass | not run |
 | `e2e/scanner-failclosed.spec.ts`: "an aborted request is Not verified, never Admit; Retry verification reuses the requestId and admits once" | Pass | Pass | Pass | not run |
 | `e2e/scanner-failclosed.spec.ts`: "a request that outlasts the 12 s deadline shows the slow notice, then Not verified" | Pass | Pass | Pass | not run |
 | `e2e/scanner-failclosed.spec.ts`: "a 503 from a busy server is Not verified and offers no retry of the stored verdict; the next scan is judged normally" | Pass | Pass | Pass | not run |
@@ -343,13 +343,13 @@ Run once on an iPhone with Safari and once on an Android phone with Chrome. Reco
 
 | # | Step | Expected |
 | --- | --- | --- |
-| 1 | Open the one-time scanner setup link. | "Setting up this device…" briefly, then the scanner page for the event; the setup code (the link carries a code, not a key) is removed from the address bar; the viewfinder shows "Tap to start scanning". Footer reads "Decoder: starts with the camera". |
+| 1 | Open the one-time scanner setup link. | "Setting up this device…" briefly, then the scanner page for the event; the setup code (the link carries a code, not a key) is removed from the address bar; the viewfinder shows "Tap to start scanning". Footer reads "QR reader: starts with the camera". |
 | 2 | Tap "Tap to start scanning". | The browser asks for camera permission (first visit). |
 | 3 | **Deny** the permission. | An error explains how to allow the camera (iPhone: aA → Website Settings → Camera; Android: icon left of the address → Permissions → Camera) and a "Retry camera" button is shown. No crash, manual entry still usable. |
 | 4 | Allow the camera in the browser's site settings as described, return, tap "Retry camera". | The camera starts without reloading the page. |
 | 5 | Check the camera in use. | The **rear** camera is used by default. If the phone has more than one camera, a "Camera" selector appears; switching to another camera works, and after reloading and starting again the chosen camera is used. |
 | 6 | Torch. | Android Chrome: a "Flashlight" button appears and switches the light on and off. iPhone Safari: record whether the button appears (it is shown only if the browser reports torch support); if it appears, it must work. |
-| 7 | Decoder label. | Once the camera runs, the footer shows "Decoder: native" or "Decoder: wasm". Record which. If it changes from native to wasm during the session, record that. |
+| 7 | QR reader label. | Once the camera runs, the footer shows "QR reader: built into this browser" (native) or "QR reader: included with GatePass" (wasm). Record which. If it changes from native to wasm during the session, record that. |
 | 8 | Sound unlock. | The first verdict after "Tap to start scanning" plays a tone without any further tap. The "Sound" button mutes and unmutes it. |
 | 9 | Scan pass A. | Green "Admit" overlay with the attendee name; tone plays. |
 | 10 | Keep pass A in view, then move it away and back within a few seconds. | No second check while it stays in view, and no new check when presented again within 12 s of last being seen. |
@@ -365,7 +365,7 @@ Run once on an iPhone with Safari and once on an Android phone with Chrome. Reco
 | 20 | VoiceOver (iPhone) / TalkBack (Android) on. Scan an already used pass, keep it out of view for more than 12 s, then scan it again. | Each verdict is announced (verdict, reason, name), including the second of two identical consecutive verdicts; the result overlay can be reached and dismissed with the screen reader. |
 | 21 | Turn the camera off with the "Camera" button. | "Camera off. Use manual entry below."; manual entry still works. |
 | 22 | Open the second device's setup link on this phone, which is already set up. | A dialog asks "Replace this scanner's setup?" with the buttons "Use the new setup" and "Keep the current setup". "Keep the current setup" returns to the scanner unchanged. |
-| 23 | Open the first setup link (already used in step 1) in a private tab. | No scanner session: "This setup link is invalid, expired or already used. Ask the organiser for a new setup link." |
+| 23 | Open the first setup link (already used in step 1) in a private tab. | No scanner session: "This setup link is invalid, expired or already used. Ask the organizer for a new setup link." |
 
 ### Results
 

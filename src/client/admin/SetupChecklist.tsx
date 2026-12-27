@@ -146,7 +146,7 @@ export function needsSetup(event: EventSummary): boolean {
 }
 
 /**
- * "Set up this event": the order of operations for a first-time organiser, with
+ * "Set up this event": the order of operations for a first-time organizer, with
  * each step's done state taken from the event's counts. Optional steps can be skipped.
  */
 export function SetupChecklist({ event, onGo }: { event: EventSummary; onGo: (target: SetupTarget) => void }) {

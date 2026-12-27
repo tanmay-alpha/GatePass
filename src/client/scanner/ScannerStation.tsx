@@ -25,7 +25,7 @@ const HISTORY_SIZE = 15;
 const REDEEM_TIMEOUT_MS = 12_000;
 /** After this long a pending check is shown as a slow connection. */
 const SLOW_CHECK_MS = 1500;
-/** Heartbeat: keeps the organiser's device health current and refreshes the event status. */
+/** Heartbeat: keeps the organizer's device health current and refreshes the event status. */
 const HEARTBEAT_MS = 60_000;
 const HEARTBEAT_TIMEOUT_MS = 10_000;
 const CLOCK_TICK_MS = 15_000;
@@ -42,7 +42,7 @@ const NOTICE_HOLD_MS = 5000;
 const HISTORY_WORD: Record<Verdict, string> = { admit: 'Admit', warn: 'Used', deny: 'Denied', error: 'Not verified' };
 
 const EVENT_STATUS_WARNING: Record<Exclude<EventStatus, 'active'>, string> = {
-  draft: 'This event is still a draft. Every pass will be refused until the organiser opens check-in.',
+  draft: 'This event is still a draft. Every pass will be refused until the organizer opens check-in.',
   ended: 'This event has ended. Every pass will be refused.',
   archived: 'This event is archived. Every pass will be refused.'
 };
@@ -160,7 +160,7 @@ export function ScannerStation({ scannerKey, session: initialSession, onSignOut,
         return;
       }
       if (!testCode) {
-        setDiagnosticHint(isDiagnosticPayload(code) ? 'Unrecognised camera test code. Show the one on the event’s Access tab.' : NOT_THE_TEST_CODE);
+        setDiagnosticHint(isDiagnosticPayload(code) ? 'Unrecognized camera test code. Show the one on the event’s Access tab.' : NOT_THE_TEST_CODE);
         return;
       }
       setDiagnosticHint('');
@@ -355,7 +355,7 @@ export function ScannerStation({ scannerKey, session: initialSession, onSignOut,
     };
   }, []);
 
-  // Heartbeat: shows the device as alive to the organiser, measures the connection, picks up event status changes.
+  // Heartbeat: shows the device as alive to the organizer, measures the connection, picks up event status changes.
   useEffect(() => {
     if (!online) return;
     let live = true;
@@ -480,7 +480,7 @@ export function ScannerStation({ scannerKey, session: initialSession, onSignOut,
   async function signOut() {
     const ok = await confirm({
       title: 'Sign out this device?',
-      body: 'This phone forgets its scanner key. To scan again you need the setup link or key from the organiser.',
+      body: 'This phone forgets its scanner key. To scan again you need a new setup link from the organizer.',
       confirmLabel: 'Sign out',
       danger: true
     });
@@ -722,7 +722,7 @@ export function ScannerStation({ scannerKey, session: initialSession, onSignOut,
             </ul>
           </section>
 
-          <footer className="scanner-footer">{decoderPath ? `Decoder: ${decoderPath}` : 'Decoder: starts with the camera'}</footer>
+          <footer className="scanner-footer">{`QR reader: ${decoderPath === null ? 'starts with the camera' : decoderPath === 'native' ? 'built into this browser' : 'included with GatePass'}`}</footer>
         </div>
       </div>
 

@@ -15,7 +15,7 @@ Safari (iOS 17 or later; also the oldest iOS the venue's staff phones run).
 
 ## Setup
 
-Organiser: an active event with two gates (North, South), a policy limited to
+Organizer: an active event with two gates (North, South), a policy limited to
 North, ten passes (one per policy, one revoked, one already admitted), two
 scanner devices (one per gate) and the camera test code on a second screen or on
 paper. A laptop with the admin open to watch the scan feed and the audit log.

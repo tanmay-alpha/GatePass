@@ -4,7 +4,7 @@
    --------------------------------------------------------------------------- */
 
 .landing { min-height: 100vh; display: flex; flex-direction: column; }
-.landing > .demo-banner { justify-content: center; }
+.landing > .demo-banner { padding-inline: max(var(--space-4), calc((100vw - 1120px) / 2)); }
 
 .landing-nav {
   position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
@@ -14,7 +14,7 @@
 .landing-nav-links { display: flex; align-items: center; gap: var(--space-1); }
 .landing-nav-links a[aria-current='page'] { background: var(--surface-selected); color: var(--fg); }
 
-.landing-main { flex: 1; width: min(1120px, 100%); margin: 0 auto; padding: var(--space-7) var(--space-4) var(--space-7); display: grid; gap: 72px; }
+.landing-main { flex: 1; width: min(calc(1120px + 2 * var(--space-4)), 100%); margin: 0 auto; padding: var(--space-7) var(--space-4) var(--space-7); display: grid; gap: 72px; }
 .landing-main:focus { outline: none; }
 
 .landing-eyebrow {

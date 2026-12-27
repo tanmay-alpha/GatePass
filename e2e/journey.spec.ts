@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { createEvent, signUp } from './support';
 
-// One organiser path through the UI end to end: a gate and a capped policy,
+// One organizer path through the UI end to end: a gate and a capped policy,
 // a pass, a device set up from its link on a phone, an admission typed from
 // the printed reference, then the dashboard and the attendee's pass page.
 
-test('organiser sets up an event in the UI; a phone admits by the printed reference; dashboard and pass page agree', async ({ page, browser }) => {
+test('organizer sets up an event in the UI; a phone admits by the printed reference; dashboard and pass page agree', async ({ page, browser }) => {
   await signUp(page);
   await createEvent(page, 'E2E Journey', { active: true });
 
@@ -59,7 +59,7 @@ test('organiser sets up an event in the UI; a phone admits by the printed refere
   await expect(attendee.getByRole('status')).toHaveText(/^Already used\. Checked in /);
   await phone.close();
 
-  // The organiser's operations dashboard counts the admission.
+  // The organizer's operations dashboard counts the admission.
   await page.getByRole('tab', { name: 'Operations' }).click();
   await expect(page.getByText('Admitted / issued', { exact: true }).locator('..')).toContainText('1 / 1');
   await expect(page.getByRole('region', { name: 'Policy capacity' })).toContainText('1/5');

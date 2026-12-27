@@ -281,7 +281,7 @@ export class GatePass {
       const timeZone = patch.timeZone ? assertTimeZone(patch.timeZone) : current.timeZone;
       const capacity = patch.capacity === undefined ? current.capacity : patch.capacity;
       if (capacity !== null && capacity < current.admittedCount) {
-        throw httpError(409, `Capacity cannot be lower than the ${current.admittedCount} people already admitted.`);
+        throw httpError(409, `Capacity cannot be lower than the ${current.admittedCount} ${current.admittedCount === 1 ? 'person' : 'people'} already admitted.`);
       }
       const design = patch.design ? normalizeDesignConfig(patch.design) : current.design;
       const venue = patch.venue === undefined ? current.venue : patch.venue || null;

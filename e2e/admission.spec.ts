@@ -14,7 +14,7 @@ async function dismiss(page: Page) {
   await expect(verdict(page)).toHaveCount(0);
 }
 
-test('organiser configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full', async ({ page, browser }) => {
+test('organizer configures gates and a capped policy; door staff see admit, duplicate, wrong gate and full', async ({ page, browser }) => {
   await signUp(page);
   await createEvent(page, 'E2E Launch', { active: true });
 
@@ -122,7 +122,7 @@ test('revoked passes and revoked scanner devices are refused at the door', async
   await page.goto(`/scan${new URL(scanner.enrollment.url).hash}`);
   await expect(page.getByText('Gate phone')).toBeVisible();
   await scan(page, pass.passUrl);
-  await expect(verdict(page)).toContainText('This pass was revoked by the organiser.');
+  await expect(verdict(page)).toContainText('This pass was revoked by the organizer.');
 
   expect((await api.post(`/api/scanners/${scanner.scanner.id}/revoke`, { headers: CSRF })).ok()).toBe(true);
   await dismiss(page);

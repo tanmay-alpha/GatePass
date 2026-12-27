@@ -10,9 +10,9 @@ import { ScanFeed } from './ScanFeed';
 import './operations.css';
 
 const ALERT_LABEL: Record<AlertKind, string> = {
-  repeated_duplicate: 'Repeated duplicate',
+  repeated_duplicate: 'Pass shown again',
   multi_gate: 'Multiple gates',
-  invalid_burst: 'Invalid burst',
+  invalid_burst: 'Many invalid codes',
   capacity_near: 'Near capacity',
   device_idle: 'Device silent'
 };

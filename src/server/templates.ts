@@ -135,7 +135,7 @@ export const BUILTIN_TEMPLATES: readonly EventTemplate[] = [
   builtin('conference', 'Conference', 'Full-day conference: general admission at the main entrance and registration desk, a separate VIP entrance for speakers.', {
     durationMinutes: 8 * 60,
     capacity: 500,
-    designPreset: 'CompleteTech',
+    designPreset: 'Easy',
     gates: ['Main entrance', 'Registration desk', 'VIP entrance'],
     policies: [
       { name: 'General', opensOffsetMinutes: -60, closesOffsetMinutes: null, capacity: null, gates: ['Main entrance', 'Registration desk'] },

@@ -471,7 +471,7 @@ function Dashboard({ user, demo, route, securityNotice, onSignOut, onSession }: 
                       {event.myRole === 'manager' ? ' · Manager' : ''}
                     </span>
                     <span className="event-item-meta num">
-                      {event.passCount} passes · {event.redeemedCount} checked in
+                      {event.passCount} pass{event.passCount === 1 ? '' : 'es'} · {event.redeemedCount} checked in
                     </span>
                   </button>
                 </li>

@@ -45,9 +45,9 @@ export function renderPassPage(view: PassView | null): string {
     return layout(
       'Pass not found',
       `<div class="card not-found">
-        <p class="brand">GATEPASS</p>
+        <p class="brand">GatePass</p>
         <h1 class="event-name">Pass not found</h1>
-        <p class="desc">Check the link or ask the organiser for a new pass.</p>
+        <p class="desc">Check the link or ask the organizer for a new pass.</p>
       </div>`
     );
   }
@@ -63,12 +63,15 @@ export function renderPassPage(view: PassView | null): string {
   const reference = escapeHtml(pass.id.slice(0, 8).toUpperCase());
   const referenceBlock = `<p class="ref-label" id="ref-label">Reference (for manual entry at the door)</p>
       <p class="ref" aria-describedby="ref-label">${reference}</p>`;
+  // An expiry date on a used or revoked pass would read as if it still worked.
+  const expires = escapeHtml(formatMoment(pass.expiresAt, zone));
+  const validity = pass.status === 'active' ? `Valid until ${expires}.` : pass.status === 'expired' ? `It was valid until ${expires}.` : '';
   const eventOver = event.status === 'ended' || event.status === 'archived' ? ' This event has ended.' : '';
 
   const body = `
     <div class="card">
       <div class="top">
-        <p class="brand">GATEPASS</p>
+        <p class="brand">GatePass</p>
         <span class="pill ${pass.status}" aria-hidden="true">${STATUS_PILL[pass.status]}</span>
       </div>
       <h1 class="event-name">${escapeHtml(event.name)}</h1>
@@ -101,7 +104,7 @@ export function renderPassPage(view: PassView | null): string {
       ${referenceBlock}
     </div>
     <p class="status ${pass.status}" role="status">${STATUS_TEXT[pass.status]}${redeemed}</p>
-    <p class="fine">Valid until ${escapeHtml(formatMoment(pass.expiresAt, zone))}.${eventOver} Opening this page does not check you in.</p>`;
+    <p class="fine">${validity}${eventOver} Opening this page does not check you in.</p>`;
 
   return layout(event.name, body);
 }
@@ -169,7 +172,14 @@ function layout(title: string, body: string): string {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>${escapeHtml(title)} · GatePass</title>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{
+  font-family:"Inter Variable";
+  font-weight:100 900;
+  font-display:swap;
+  src:url(/fonts/inter-latin.woff2) format("woff2");
+}
 :root{
   color-scheme:dark light;
   --bg:#0b0c0e;
@@ -232,8 +242,6 @@ main{
   margin:0 0 6px;
   font-size:0.75rem;
   font-weight:600;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
   color:var(--muted);
 }
 .event-name{
@@ -330,7 +338,7 @@ main{
   grid-column:1 / -1;
 }
 .label,.ref-label{
-  font-size:0.72rem;
+  font-size:0.75rem;
   font-weight:500;
   color:var(--muted);
   text-transform:uppercase;

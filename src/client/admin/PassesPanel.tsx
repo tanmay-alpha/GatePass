@@ -247,7 +247,7 @@ export function PassesPanel({ event, onChanged }: Props) {
                 </button>
               </>
             ) : (
-              <span className="muted small num">{page ? `${total} pass${total === 1 ? '' : 'es'}${filtered ? ' match' : ''}` : ''}</span>
+              <span className="muted small num">{page ? `${total} pass${total === 1 ? '' : 'es'}${filtered ? (total === 1 ? ' matches' : ' match') : ''}` : ''}</span>
             )}
             <span className="pass-actions-end actions">
               {canIssue ? (
