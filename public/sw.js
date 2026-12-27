@@ -37,7 +37,7 @@ const isAsset = (url) => url.origin === self.location.origin && url.pathname.sta
  */
 async function trimAssets(keep = []) {
   const cache = await caches.open(ASSET_CACHE);
-  const needed = new Set([...PRECACHE, ...keep].filter((href) => typeof href === 'string' && href.startsWith('/assets/')).map((href) => new URL(href, self.location.origin).href));
+  const needed = new Set([...PRECACHE, ...keep].filter((href) => href.startsWith('/assets/')).map((href) => new URL(href, self.location.origin).href));
   const keys = await cache.keys();
   const spare = keys.filter((key) => !needed.has(key.url));
   await Promise.all(spare.slice(0, Math.max(0, keys.length - MAX_ASSETS)).map((key) => cache.delete(key)));
@@ -46,8 +46,8 @@ async function trimAssets(keep = []) {
 async function cacheAssets(urls) {
   const cache = await caches.open(ASSET_CACHE);
   for (const href of urls) {
-    // Only site-relative /assets/ paths, resolved against this origin: a message can never make the worker fetch elsewhere.
-    if (typeof href !== 'string' || !href.startsWith('/assets/')) continue;
+    // Only site-relative /assets/ paths, resolved against this origin: the worker never fetches elsewhere.
+    if (!href.startsWith('/assets/')) continue;
     const url = new URL(href, self.location.origin);
     if (!isAsset(url) || (await cache.match(url.href))) continue;
     try {
@@ -89,15 +89,6 @@ self.addEventListener('activate', (event) => {
       await self.clients.claim();
     })()
   );
-});
-
-/** The page sends the hashed files it loaded before this worker controlled it (fonts, the decoder). */
-self.addEventListener('message', (event) => {
-  // Only pages of this site can reach the worker, but check anyway: ignore anything not sent from this origin.
-  const from = event.origin || (event.source && 'url' in event.source ? new URL(event.source.url).origin : '');
-  if (from !== self.location.origin) return;
-  const data = event.data;
-  if (data && data.type === 'cache-assets' && Array.isArray(data.urls)) event.waitUntil(cacheAssets(data.urls.filter((url) => typeof url === 'string').slice(0, 100)));
 });
 
 async function navigate(event) {
