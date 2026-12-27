@@ -65,20 +65,22 @@ backend half, leaving the frontend and backend on different commits.
   succeeds (`checksPass`), and the release check waits for that deploy, so
   requiring it would deadlock merges and deploys.
 
-## Open CodeQL alerts (2026-11-17)
+## Open CodeQL alerts (2026-12-28)
 
 `gh api 'repos/tanmay-alpha/GatePass/code-scanning/alerts?state=open'` lists 6
-alerts, all on `main` in `src/server/app.ts` (line numbers at `8b86114`). All
+alerts on `main` in `src/server/app.ts` (line numbers at `9e6de86`). All
 are false positives; the owner should dismiss them with these reasons before
-turning on the `code_scanning` rule, so the alert list stays meaningful:
+turning on the `code_scanning` rule, so the alert list stays meaningful. (A
+seventh, #11 in `public/sw.js`, closes with the removal of the scanner worker's
+message handler.)
 
 | # | Rule | Line | Why it is a false positive |
 | --- | --- | --- | --- |
-| 5 | `js/clear-text-storage-of-sensitive-data` | 284 | `setSessionCookie` puts the random session token in an `HttpOnly; SameSite=Strict; Secure` (`__Host-` on HTTPS) cookie: that is the session mechanism; the server stores only its hash. |
-| 6 | `js/missing-rate-limiting` | 777 | `GET /{*path}` sends the static `index.html`; no database or credential work. `/api/*` is rate limited (line 240). |
-| 7, 8 | `js/user-controlled-bypass` | 293, 301 | `requireAccount`: the "user-controlled" value is the presented credential itself, compared in constant time with the operator token or looked up as a session hash; there is no bypass branch. |
-| 9 | `js/user-controlled-bypass` | 360 | `requireScanner`: same pattern for scanner keys. |
-| 10 | `js/user-controlled-bypass` | 516 | Invitation accept reads the optional current session only to link the invitation to a signed-in user; the invitation token is still required and checked. |
+| 5 | `js/clear-text-storage-of-sensitive-data` | 318 | `setSessionCookie` puts the random session token in an `HttpOnly; SameSite=Strict; Secure` (`__Host-` on HTTPS) cookie: that is the session mechanism; the server stores only its hash. |
+| 7, 8 | `js/user-controlled-bypass` | 327, 335 | `requireAccount`: the "user-controlled" value is the presented credential itself, compared in constant time with the operator token or looked up as a session hash; there is no bypass branch. |
+| 9 | `js/user-controlled-bypass` | 394 | `requireScanner`: same pattern for scanner keys. |
+| 10 | `js/user-controlled-bypass` | 563 | Invitation accept reads the optional current session only to link the invitation to a signed-in user; the invitation token is still required and checked. |
+| 16 | `js/user-controlled-bypass` | 667 | `PATCH /api/events/:eventId` always requires `edit`; the condition adds the owner-only `lifecycle` check when the body carries a `status`. Leaving `status` out skips the check and also leaves the status unchanged. |
 
 The `code_scanning` rule below blocks only alerts a PR **introduces**, so these
 existing ones do not block merging either way.
