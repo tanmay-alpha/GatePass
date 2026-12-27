@@ -92,13 +92,13 @@ Screenshots use synthetic data. The organizer Operations image is from the Phase
 
 ![Sample event with the guided door-scanner walkthrough](docs/screenshots/guide/01b-sample-event.png)
 
-![Operations dashboard with event-day status, attendance, scanner health and alerts](docs/screenshots/review-2026-11-pass3/after/event-operations-dark-1440.png)
+![Operations dashboard with event-day status, attendance, scanner health and alerts](docs/screenshots/operations-dark.png)
 
 | Scanner: admit | Scanner: already used | Attendee pass |
 | --- | --- | --- |
 | ![Admit](docs/screenshots/v3-scanner-admit.png) | ![Already used](docs/screenshots/v3-scanner-already-used.png) | ![Pass page](docs/screenshots/v3-pass-page.png) |
 
-More: [events](docs/screenshots/v3-events.png) · [setup checklist](docs/screenshots/v3-setup-checklist.png) · [passes](docs/screenshots/v3-passes.png) · [passes on a phone](docs/screenshots/v3-passes-mobile.png) · [CSV import preview](docs/screenshots/v3-import-preview.png) · [access](docs/screenshots/v3-access.png) · [audit log](docs/screenshots/v3-audit.png) · [sign-in](docs/screenshots/v3-sign-in.png) · [operations on a phone](docs/screenshots/v3-operations-mobile.png) · [scanner ready](docs/screenshots/v3-scanner-ready.png)
+More: [events](docs/screenshots/v3-events.png) · [setup checklist](docs/screenshots/v3-setup-checklist.png) · [passes](docs/screenshots/v3-passes.png) · [passes on a phone](docs/screenshots/v3-passes-mobile.png) · [CSV import preview](docs/screenshots/v3-import-preview.png) · [access](docs/screenshots/v3-access.png) · [audit log](docs/screenshots/v3-audit.png) · [operations on a phone](docs/screenshots/v3-operations-mobile.png) · [scanner ready](docs/screenshots/v3-scanner-ready.png)
 
 ## Architecture
 

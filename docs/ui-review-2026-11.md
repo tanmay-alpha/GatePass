@@ -10,8 +10,10 @@ manager invitation; a first-time organizer with no events; a platform administra
   every event tab (Operations, Passes, Access, Team, Pass design, Settings, Audit log), event not found, platform
   administration, account menu (open), change-password dialog (with validation errors), confirm dialog, attendee
   pass page, scanner landing.
-- Files: `docs/screenshots/review-2026-11/{before,after}/<screen>-<scheme>-<width>.png` (full page). Only the
-  screenshots cited below are committed (the full 294 × 2 set is about 52 MB); regenerate the rest with `REVIEW_SHOTS`.
+- Files: `docs/screenshots/review-2026-11/{before,after}/<screen>-<scheme>-<width>.png` (full page). The
+  screenshots cited below are no longer in the tree; they are kept in git history, last at
+  [`9e6de86`](https://github.com/tanmay-alpha/GatePass/tree/9e6de863e86c606973368c85778a7623e5ac9543/docs/screenshots/review-2026-11).
+  `REVIEW_SHOTS` captures a new set of the current build (git-ignored).
 
 Reproduce (needs `npm run build` first):
 
