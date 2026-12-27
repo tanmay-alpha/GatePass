@@ -28,5 +28,7 @@ Thumbs.db
 *.swp
 test-results/
 playwright-report/
+# UI review captures written by e2e/visual-review.spec.ts (REVIEW_SHOTS=review-…).
+docs/screenshots/review-*/
 
 .vercel

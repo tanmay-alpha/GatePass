@@ -8,7 +8,7 @@ import { localInput, signUp } from './support';
 /**
  * Printable A4 badge sheets: real PDFs from Chromium's print pipeline, page breaks per
  * sheet, and every QR decoded from a print-media rasterisation at 150 dpi.
- * `UPDATE_BADGE_SAMPLES=1` also copies the sample PDFs and PNGs to docs/screenshots/badges/.
+ * `UPDATE_BADGE_SAMPLES=1` also copies the sample PDFs to docs/screenshots/badges/.
  */
 
 const DPI = 150;
@@ -110,7 +110,6 @@ test('issued passes print as 1/2/4/8-up A4 sheets whose QR codes all decode', as
     await preview.getByRole('radio', { name: `${perPage} per page` }).click();
     await expect(preview.getByRole('status')).toContainText(`${pages} A4 page${pages === 1 ? '' : 's'}, ${perPage} per page`);
     await expect(preview.getByText(`Page 1 of ${pages}`)).toBeVisible();
-    if (perPage === 8) samples.set('preview-8up.png', await preview.screenshot());
 
     await page.emulateMedia({ media: 'print' });
     const sheets = page.locator('.sheet-print .sheet-page');
@@ -137,7 +136,6 @@ test('issued passes print as 1/2/4/8-up A4 sheets whose QR codes all decode', as
     const decoded: string[] = [];
     for (let index = 0; index < pages; index++) {
       const png = await sheets.nth(index).screenshot();
-      if (index === 0) samples.set(`badges-${perPage}up-page1.png`, png);
       const codes = await decodeQrs(png);
       expect(codes, `${perPage}-up sheet ${index + 1}`).toHaveLength(Math.min(perPage, passes.length - index * perPage));
       decoded.push(...codes);

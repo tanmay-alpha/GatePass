@@ -30,11 +30,13 @@ REVIEW_SHOTS=review-2026-11-pass3/after E2E_PORT=3414 npx playwright test e2e/vi
 E2E_PORT=3414 npx playwright test e2e/a11y.spec.ts --project=chromium
 ```
 
-Screenshots: `docs/screenshots/review-2026-11-pass3/{before,after}/<screen>-<scheme>-<width>.png`. Only the files
-cited below are committed; the two `badges-preview` captures are cropped to their first 3200 px (the pass list
+Screenshots: `docs/screenshots/review-2026-11-pass3/{before,after}/<screen>-<scheme>-<width>.png`. The files cited
+below are no longer in the tree; they are kept in git history, last at
+[`9e6de86`](https://github.com/tanmay-alpha/GatePass/tree/9e6de863e86c606973368c85778a7623e5ac9543/docs/screenshots/review-2026-11-pass3).
+New captures are git-ignored. The two `badges-preview` captures are cropped to their first 3200 px (the pass list
 below grows with every run). The light 375 px dialog captures and mobile Operations capture were refreshed
 after integration using the harness's viewport capture for dialogs; the confirmations are visible in the
-committed images. The dialog wording is also asserted in `e2e/live-changes.spec.ts`.
+images at that commit. The dialog wording is also asserted in `e2e/live-changes.spec.ts`.
 
 ## Findings and fixes
 

@@ -6,7 +6,7 @@ import { REVIEW_SCREENS, SCHEMES, openContext, seedReview, showAt, type ReviewSe
 /**
  * UI review: every main screen at phone, tablet and desktop widths, in light and dark, must not scroll
  * sideways. `REVIEW_SHOTS=<folder>` also saves full-page screenshots to `docs/screenshots/<folder>/`
- * (e.g. `review-2026-11-pass3/after`, the evidence in docs/ui-review-2026-11.md).
+ * (e.g. `review-2026-11-pass3/after`); `review-*` folders there are git-ignored.
  */
 const WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440];
 const shots = process.env.REVIEW_SHOTS ? path.resolve('docs/screenshots', process.env.REVIEW_SHOTS) : null;
