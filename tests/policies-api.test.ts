@@ -49,7 +49,7 @@ describe('gates and policies', () => {
     await h.admin(api().patch(`/api/passes/${a.passes[0].id}`)).send({ policyId: foreignPolicy.id }).expect(400);
   });
 
-  it('lets an organiser move unused passes between policies but not redeemed ones', async () => {
+  it('lets an organizer move unused passes between policies but not redeemed ones', async () => {
     const { event, passes, scannerKey } = await seedEvent(h, 2);
     const vip = await policy(event.id, { name: 'VIP' });
     const moved = await h.admin(api().patch(`/api/passes/${passes[0].id}`)).send({ policyId: vip.id }).expect(200);

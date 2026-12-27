@@ -279,9 +279,9 @@ export function DeliveriesSection({ event }: { event: EventSummary }) {
       </SectionHead>
       <div className="delivery-counts" role="status">
         <ToneBadge tone={waiting ? 'info' : 'muted'}>{waiting} waiting</ToneBadge>
-        {counts.retrying ? <ToneBadge tone="warn">{counts.retrying} retry scheduled</ToneBadge> : null}
+        {counts.retrying ? <ToneBadge tone="warn">{counts.retrying} {counts.retrying === 1 ? 'retry' : 'retries'} scheduled</ToneBadge> : null}
         <ToneBadge tone={counts.accepted ? 'ok' : 'muted'}>{counts.accepted} accepted by provider</ToneBadge>
-        {counts.unconfirmed ? <ToneBadge tone="warn">{counts.unconfirmed} require action</ToneBadge> : null}
+        {counts.unconfirmed ? <ToneBadge tone="warn">{counts.unconfirmed} {counts.unconfirmed === 1 ? 'requires' : 'require'} action</ToneBadge> : null}
         <ToneBadge tone={counts.failed ? 'bad' : 'muted'}>{counts.failed} failed</ToneBadge>
         <ToneBadge tone="muted">{counts.cancelled} cancelled</ToneBadge>
       </div>

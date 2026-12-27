@@ -57,11 +57,24 @@ function actionLabel(action: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** Changed fields as the forms name them; the log stores the API names. */
+const FIELD_LABEL: Record<string, string> = {
+  startsAt: 'start',
+  endsAt: 'end',
+  timeZone: 'time zone',
+  design: 'pass design',
+  opensAt: 'entry opens',
+  closesAt: 'entry closes',
+  gateIds: 'allowed gates'
+};
+
 function describe(entry: AuditEntry): string {
   const details = entry.details;
-  if (typeof details.count === 'number') return `${details.count} pass(es)`;
+  if (typeof details.count === 'number') return `${details.count} pass${details.count === 1 ? '' : 'es'}`;
+  // `from` and `to` are policy ids here: name the pass instead.
+  if (entry.action === 'pass.policy_changed') return entry.entityId ? entry.entityId.slice(0, 8).toUpperCase() : '';
   if (typeof details.from === 'string' && typeof details.to === 'string') return `${details.from} → ${details.to}`;
-  if (Array.isArray(details.fields)) return details.fields.join(', ');
+  if (Array.isArray(details.fields)) return details.fields.map((field: string) => FIELD_LABEL[field] ?? field).join(', ');
   if (typeof details.email === 'string') return details.email;
   if (typeof details.label === 'string') return details.label;
   if (typeof details.name === 'string') return details.name;

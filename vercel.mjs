@@ -109,6 +109,8 @@ export const config = {
     { src: '/manifest\\.webmanifest', headers: { 'Cache-Control': 'no-cache', 'Content-Type': 'application/manifest+json; charset=utf-8' }, continue: true },
     { handle: 'filesystem' },
     ...noBackendRoutes,
+    // A file from an older release is a 404: the page's HTML in place of a script or style breaks the page.
+    { src: '/(assets|fonts)/(.*)', status: 404 },
     { src: '/(.*)', dest: '/index.html' }
   ]
 };

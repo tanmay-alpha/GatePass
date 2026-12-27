@@ -9,7 +9,7 @@ if (!container) throw new Error('Root element #root is missing from index.html')
 // Two independent apps, each its own chunk: /scan for door staff downloads only the scanner,
 // everything else only the admin. The scanner's service worker precaches its chunks (vite.config.ts).
 const isScanner = window.location.pathname.startsWith('/scan');
-document.title = isScanner ? 'GatePass Scanner' : 'GatePass Admin';
+document.title = isScanner ? 'GatePass Scanner' : 'GatePass';
 
 // One import() per statement: in a single conditional expression the build merged the two
 // preload lists, so /scan also fetched the admin chunk (and failed offline without it).

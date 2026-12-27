@@ -39,7 +39,7 @@ function nextStep(match: AttendeeMatch, timeZone: string): string {
       return `${reason}. Ask them to wait.`;
     case 'revoked':
     case 'expired':
-      return `${reason} Do not admit; send them to the organiser.`;
+      return `${reason} Do not admit; send them to the organizer.`;
     default:
       return `${reason.replace(/\.$/, '')}. Do not admit.`;
   }

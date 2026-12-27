@@ -9,6 +9,27 @@ import { useToast } from './toast';
 // Same length and character set as a real pass URL, so the scan check is representative.
 const SAMPLE_URL = `${window.location.origin}/p/${'x'.repeat(43)}`;
 
+const LOGO_NAMES: Record<string, string> = {
+  'ctech-mark': 'CompleteTech',
+  qrcodemonkey: 'QRCode Monkey',
+  youtube: 'YouTube',
+  googleplus: 'Google+',
+  linkedin: 'LinkedIn',
+  soundcloud: 'SoundCloud',
+  vk: 'VK',
+  whatsapp: 'WhatsApp',
+  appstore: 'App Store',
+  'google-play': 'Google Play',
+  wifi: 'Wi-Fi'
+};
+
+/** "facebook-circle" → "Facebook (circle)". */
+function logoLabel(id: string): string {
+  const base = id.replace(/-circle$/, '');
+  const name = LOGO_NAMES[base] ?? base.charAt(0).toUpperCase() + base.slice(1);
+  return base === id ? name : `${name} (circle)`;
+}
+
 type ScanCheck = 'checking' | 'ok' | 'fail';
 
 /**
@@ -122,7 +143,7 @@ export function DesignPanel({ event, onChanged }: { event: EventSummary; onChang
             </select>
           </label>
           <label>
-            Code colour
+            Code color
             <input type="color" value={design.bodyColor} onChange={(e) => setInk(e.target.value)} />
           </label>
           <label>
@@ -130,12 +151,12 @@ export function DesignPanel({ event, onChanged }: { event: EventSummary; onChang
             <input type="color" value={design.bgColor} onChange={(e) => update({ bgColor: e.target.value })} />
           </label>
           <label className="span-2">
-            Centre logo
+            Center logo
             <select value={design.logo ?? ''} onChange={(e) => update({ logo: e.target.value || null, logoMode: 'clean' })}>
               <option value="">None</option>
               {logoGallery.map((name) => (
                 <option key={name} value={`#${name}`}>
-                  {name}
+                  {logoLabel(name)}
                 </option>
               ))}
             </select>

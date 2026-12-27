@@ -456,7 +456,7 @@ export function createApp({
   app.get('/p/:token', limit(60), async (req, res) => {
     const found = service.viewPass(req.params.token);
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'");
+    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'");
     if (!found) {
       res.status(404).type('html').send(renderPassPage(null));
       return;
@@ -890,6 +890,8 @@ export function createApp({
         }
       })
     );
+    // A file from an older release is a plain 404: the page's HTML in place of a script or style breaks the page.
+    app.use(['/assets', '/fonts'], (_req, res) => void res.status(404).type('text').send('Not found'));
     app.get('/{*path}', limit(600), (_req, res) => res.sendFile(path.join(root, 'index.html')));
   }
 

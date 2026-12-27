@@ -200,7 +200,7 @@ describe('emailed invitations', () => {
     const created = (await owner.send('post', `/api/events/${event.id}/invitations`, { email: 'manager@example.com' }).expect(201)).body;
     expect(created).toMatchObject({ email: { status: 'sent' } });
     expect(created).not.toHaveProperty('url');
-    // The organiser-chosen event name stays out of the subject line.
+    // The organizer-chosen event name stays out of the subject line.
     expect(mailer.sent[0]).toMatchObject({ to: 'manager@example.com', subject: "You're invited to help run an event on GatePass", text: expect.stringContaining('Launch Night') });
     const firstLink = linkIn(mailer.sent[0]);
 

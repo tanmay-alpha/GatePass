@@ -29,7 +29,7 @@ function validate(name: string, startsAt: string | null, endsAt: string | null, 
   if (capacity.trim()) {
     const value = Number(capacity);
     if (!Number.isInteger(value) || value < 1) errors.capacity = 'Capacity must be a whole number of at least 1. Leave it empty for no limit.';
-    else if (value < admitted) errors.capacity = `${admitted} people are already admitted, so capacity cannot be lower than ${admitted}.`;
+    else if (value < admitted) errors.capacity = `${admitted} ${admitted === 1 ? 'person is' : 'people are'} already admitted, so capacity cannot be lower than ${admitted}.`;
   }
   return errors;
 }

@@ -352,7 +352,7 @@ export class Accounts {
     const email = await this.mailer.send(
       composeEmail({
         to: invitation.email,
-        // Fixed subjects: the event name is organiser-controlled text and stays out of the subject line.
+        // Fixed subjects: the event name is organizer-controlled text and stays out of the subject line.
         subject: eventName ? "You're invited to help run an event on GatePass" : 'Your GatePass invitation',
         lines: [
           eventName ? `You have been invited to join the team running “${eventName}” on GatePass.` : 'You have been invited to create a GatePass account.',

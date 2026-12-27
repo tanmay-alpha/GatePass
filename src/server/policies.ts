@@ -172,7 +172,7 @@ export class AccessControl {
       assertWindow(opensAt, closesAt);
       const capacity = patch.capacity === undefined ? current.capacity : patch.capacity;
       if (capacity !== null && capacity < current.admittedCount) {
-        throw httpError(409, `Capacity cannot be lower than the ${current.admittedCount} people already admitted`);
+        throw httpError(409, `Capacity cannot be lower than the ${current.admittedCount} ${current.admittedCount === 1 ? 'person' : 'people'} already admitted`);
       }
       this.write(() =>
         this.db

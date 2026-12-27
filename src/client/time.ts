@@ -1,6 +1,6 @@
 /**
  * Event times are stored as UTC instants and entered and shown as wall-clock
- * time in the event's IANA zone, whatever zone the organiser's browser is in.
+ * time in the event's IANA zone, whatever zone the organizer's browser is in.
  * Offsets come from Intl, so daylight-saving rules follow the browser's tz data.
  */
 

@@ -130,7 +130,7 @@ describe('attendee pass page', () => {
     const [pass] = (await h.admin(request(h.app).post(`/api/events/${event.id}/passes`)).send({ policyId: policy.id, attendees: [{ name: 'Barbara Liskov' }] }).expect(201)).body;
 
     const page = await request(h.app).get(`/p/${pass.token}`).expect(200);
-    expect(page.text).toContain('GATEPASS');
+    expect(page.text).toContain('<p class="brand">GatePass</p>');
     expect(page.text).toContain('Barbara Liskov');
     expect(page.text).toContain('VIP · North');
     expect(page.text).toContain(pass.id.slice(0, 8).toUpperCase());

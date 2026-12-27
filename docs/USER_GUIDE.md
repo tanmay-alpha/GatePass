@@ -1,6 +1,6 @@
 # GatePass user guide
 
-This guide is for event organisers, the managers who help them, and door staff. You do not need any technical knowledge to follow it. Button and field names are written in **bold**, exactly as they appear on screen.
+This guide is for event organizers, the managers who help them, and door staff. You do not need any technical knowledge to follow it. Button and field names are written in **bold**, exactly as they appear on screen.
 
 ## 1. What GatePass does
 
@@ -15,7 +15,7 @@ GatePass gives each guest a pass with a QR code. At the door, staff scan the QR 
 
 | Person | What they use | What they do |
 | --- | --- | --- |
-| Organiser (event owner) | The admin site, with their own account | Creates the event, invites managers, opens and closes the event, exports data. |
+| Organizer (event owner) | The admin site, with their own account | Creates the event, invites managers, opens and closes the event, exports data. |
 | Event manager | The admin site, with their own account | Issues passes, sets up gates, admission policies and door devices, watches the dashboard. |
 | Door staff | The scanner at `/scan`, on a phone or tablet | Scan passes and follow what the screen says. Door staff do not need an account. |
 | Attendee | Their pass link | Opens the link and shows the QR code at the door. |
@@ -272,8 +272,8 @@ The result covers the whole screen. Colour, icon and headline all differ, so sta
 | Headline | Reason and detail | What staff should do |
 | --- | --- | --- |
 | **Admit** | Let them in. | Let the person in. |
-| **Already used** | First used at (time) at (gate). | **Do not admit.** The pass was used before. Ask for ID or call the organiser. |
-| **Denied** | Revoked – This pass was revoked by the organiser. | Do not admit. Send them to the organiser. |
+| **Already used** | First used at (time) at (gate). | **Do not admit.** The pass was used before. Ask for ID or call the organizer. |
+| **Denied** | Revoked – This pass was revoked by the organizer. | Do not admit. Send them to the organizer. |
 | **Denied** | Expired – This pass has expired. | Do not admit. |
 | **Denied** | Invalid – Not a valid pass for this event. | Do not admit. It may be for another event, or fake. |
 | **Denied** | Event closed – Check-in for this event is closed. | Do not admit. The event is a draft, ended or archived. |
@@ -312,7 +312,7 @@ When the device loses its internet connection, a red banner says "Scanning pause
 
 ![Scanner offline](screenshots/guide/20-scanner-offline.png)
 
-GatePass has no offline mode. Nobody can be admitted while the server cannot be reached. For a real event, plan a fallback with the organiser, for example a printed guest list at each door.
+GatePass has no offline mode. Nobody can be admitted while the server cannot be reached. For a real event, plan a fallback with the organizer, for example a printed guest list at each door.
 
 ### After entry
 
@@ -373,9 +373,9 @@ The **Operations** tab shows the event live. It refreshes by itself while the ta
 
 | Alert | When it appears | What to do |
 | --- | --- | --- |
-| **Repeated duplicate** | A pass was presented again 2 or more times after entry. Someone may be sharing a screenshot. | Tell door staff to check ID for that name. |
+| **Pass shown again** | A pass was presented again 2 or more times after entry. Someone may be sharing a screenshot. | Tell door staff to check ID for that name. |
 | **Multiple gates** | The same pass was scanned at different gates. | Check whether the pass was copied. |
-| **Invalid burst** | One device saw 5 or more invalid codes within 10 minutes. Someone may be trying fake codes, or a printout is damaged. | Check that door and the passes being shown there. |
+| **Many invalid codes** | One device saw 5 or more invalid codes within 10 minutes. Someone may be trying fake codes, or a printout is damaged. | Check that door and the passes being shown there. |
 | **Near capacity** | An admission policy is at 90% or more of its capacity. | Raise the capacity if you have room, or warn the door. |
 
 ### Exports
@@ -422,7 +422,7 @@ The **Pass design** tab changes the look of the QR code (colours, templates, log
 | Scans say Wrong gate | The pass's policy does not allow this device's gate. Send the guest to the gate shown, or change the pass's policy. |
 | A group fills up too early | Raise the policy's **Capacity** on the **Access** tab, or the event capacity in **Settings**. |
 | A guest lost their pass | Find them on the **Passes** tab and **Reissue**. Send the new link. |
-| The scanner says the key is not valid or the device was revoked | Ask the organiser for a new setup link (add the device again, or **Rotate key**). |
+| The scanner says the key is not valid or the device was revoked | Ask the organizer for a new setup link (add the device again, or **Rotate key**). |
 | The camera does not start | Allow camera access in the browser, use **Retry camera**, or type the reference with **Pass link or code**. The scanner must be on an HTTPS address. |
 | **Not verified** or offline | Do not admit. Restore the connection, then **Retry verification**. |
 | A device shows **Idle** on the dashboard | Check the device at that gate: it may be offline, asleep or closed. |

@@ -72,7 +72,12 @@ describe('pass page', () => {
     expect(renderPassPage(view({ pass: { status: 'revoked' } }))).not.toContain('<svg');
   });
 
-  it('escapes organiser- and attendee-controlled text', () => {
+  it('gives an expiry date only for passes it still explains, never on a used or revoked one', () => {
+    for (const status of ['redeemed', 'revoked'] as const) expect(renderPassPage(view({ pass: { status } }))).not.toMatch(/valid until/i);
+    expect(renderPassPage(view({ pass: { status: 'expired' } }))).toContain('It was valid until Mon, 16 Nov 2026');
+  });
+
+  it('escapes organizer- and attendee-controlled text', () => {
     const html = renderPassPage(
       view({
         pass: { attendeeName: '<script>alert(1)</script>' },

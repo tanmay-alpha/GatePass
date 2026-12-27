@@ -145,7 +145,7 @@ export class AttendeeAssist {
     const freesAt = new Date(used.oldest!).getTime() + DAY_MS;
     // The route sends this as Retry-After.
     throw Object.assign(
-      httpError(429, `This device has used its ${ASSIST_DAILY_LIMIT} attendee searches for the last 24 hours. Check passes by their reference or link, or ask the organiser.`),
+      httpError(429, `This device has used its ${ASSIST_DAILY_LIMIT} attendee searches for the last 24 hours. Check passes by their reference or link, or ask the organizer.`),
       { retryAfter: Math.max(1, Math.ceil((freesAt - at.getTime()) / 1000)) }
     );
   }

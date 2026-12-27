@@ -78,7 +78,7 @@ export function explain(result: ScanResult, timeZone: string): string {
     case 'expired':
       return 'This pass has expired.';
     case 'revoked':
-      return 'This pass was revoked by the organiser.';
+      return 'This pass was revoked by the organizer.';
     case 'invalid':
       return 'Not a valid pass for this event.';
     case 'event_closed':

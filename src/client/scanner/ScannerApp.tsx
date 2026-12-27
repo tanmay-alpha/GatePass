@@ -111,7 +111,7 @@ export function ScannerApp() {
         if (!live) return;
         setKept(
           err instanceof ApiError && err.status === 401
-            ? 'That scanner key is not valid or has been revoked, so this phone keeps its current setup. Ask the organiser for a new setup link if you meant to change it.'
+            ? 'That scanner key is not valid or has been revoked, so this phone keeps its current setup. Ask the organizer for a new setup link if you meant to change it.'
             : `Could not check the new scanner key (${errorMessage(err)}), so this phone keeps its current setup. Open the link again once the connection is back.`
         );
       })
@@ -158,9 +158,9 @@ export function ScannerApp() {
         if (err instanceof ApiError && (err.status === 410 || err.status === 400)) {
           localStorage.removeItem(PENDING_STORAGE);
           setCode('');
-          if (localStorage.getItem(KEY_STORAGE)) setKept('That setup link is invalid, expired or already used, so this phone keeps its current setup. Ask the organiser for a new link if you meant to change it.');
-          else setError('This setup link is invalid, expired or already used. Ask the organiser for a new setup link.');
-        } else if (err instanceof ApiError && err.status === 0) setError(`${err.message} Trying again is safe. If it keeps failing, ask the organiser for a new setup link.`);
+          if (localStorage.getItem(KEY_STORAGE)) setKept('That setup link is invalid, expired or already used, so this phone keeps its current setup. Ask the organizer for a new link if you meant to change it.');
+          else setError('This setup link is invalid, expired or already used. Ask the organizer for a new setup link.');
+        } else if (err instanceof ApiError && err.status === 0) setError(`${err.message} Trying again is safe. If it keeps failing, ask the organizer for a new setup link.`);
         else setError(`Could not set up this device: ${errorMessage(err)}`);
       })
       .finally(() => {
@@ -189,7 +189,7 @@ export function ScannerApp() {
         if (!live) return;
         if (err instanceof ApiError && err.status === 401) {
           signOut();
-          setError('This scanner key is not valid or has been revoked. Ask the organiser for a new setup link.');
+          setError('This scanner key is not valid or has been revoked. Ask the organizer for a new setup link.');
         } else if (err instanceof ApiError && err.status === 0) {
           setError(err.message);
           setUnreachable(true);
@@ -206,7 +206,7 @@ export function ScannerApp() {
 
   const onUnauthorized = useCallback(() => {
     signOut();
-    setError('This device was revoked by the organiser. Ask for a new setup link.');
+    setError('This device was revoked by the organizer. Ask for a new setup link.');
   }, [signOut]);
 
   if (replacement) {
@@ -216,7 +216,7 @@ export function ScannerApp() {
           <h1 id="replace-title">Replace this scanner's setup?</h1>
           <p id="replace-text" className="muted">
             This phone is already set up as a scanner{session ? ` for ${session.event.name} (${session.scanner.label})` : ''}. The link you opened would set it up again, possibly for a different event or gate.
-            Only continue if an organiser of your event gave you this link.
+            Only continue if an organizer of your event gave you this link.
           </p>
           <button className="btn btn-primary" onClick={() => adopt(replacement)}>
             Use the new setup
@@ -322,7 +322,7 @@ function ScannerLogin({ error, onCredential }: { error: string; onCredential: (c
           Set up this device
         </button>
         <p className="muted small">
-          Not door staff? <a href="/">Go to GatePass for organizers</a> · <a href="/#/help">How GatePass works</a>
+          Not door staff? <a href="/">Go to GatePass for organizers</a> or read <a href="/#/help">how GatePass works</a>.
         </p>
       </form>
     </main>

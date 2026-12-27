@@ -5,7 +5,7 @@ import { renderQr } from '../src/qr/renderer';
 
 describe('design and renderer', () => {
   it('ships all scoped templates', () => {
-    expect(templates.map((template) => template.name)).toEqual(['Classic', 'CompleteTech', 'Easy', 'Facebook', 'Twitter', 'Youtube', 'Monkey', 'Rain', 'Jungle', 'Mosaic', 'Dot', 'Coffee', 'Ninja', 'Bitcoin']);
+    expect(templates.map((template) => template.name)).toEqual(['Classic', 'CompleteTech', 'Easy', 'Facebook', 'Twitter', 'YouTube', 'Monkey', 'Rain', 'Jungle', 'Mosaic', 'Dot', 'Coffee', 'Ninja', 'Bitcoin']);
   });
 
   it('resolves every logo gallery preset to an SVG icon', () => {
