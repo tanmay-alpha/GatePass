@@ -6,6 +6,13 @@ import { CSRF, signUp } from './support';
 // Operations tab on event day: the "Assisted admissions" tile counts admissions made through
 // "Find attendee" on a door device (and nothing else), and the event-day strip summarises the door.
 
+/** A zone where it is now between 12:00 and 13:00, so an event an hour either side of now never crosses midnight. */
+function middayZone(now: number): string {
+  const offset = 12 - new Date(now).getUTCHours();
+  // Etc/GMT names have the sign reversed: Etc/GMT-5 is UTC+5.
+  return offset === 0 ? 'Etc/GMT' : `Etc/GMT${offset > 0 ? '-' : '+'}${Math.abs(offset)}`;
+}
+
 test('a lookup admission counts as assisted on the dashboard; a typed code does not', async ({ page, context }) => {
   await signUp(page);
   const api = page.request;
@@ -13,7 +20,7 @@ test('a lookup admission counts as assisted on the dashboard; a typed code does 
   const event = await (
     await api.post('/api/events', {
       headers: CSRF,
-      data: { name: 'E2E Ops Day', status: 'active', startsAt: new Date(now - 3_600_000).toISOString(), endsAt: new Date(now + 3_600_000).toISOString() }
+      data: { name: 'E2E Ops Day', status: 'active', timeZone: middayZone(now), startsAt: new Date(now - 3_600_000).toISOString(), endsAt: new Date(now + 3_600_000).toISOString() }
     })
   ).json();
   const passes: Array<{ attendeeName: string; passUrl: string }> = await (
@@ -50,9 +57,8 @@ test('a lookup admission counts as assisted on the dashboard; a typed code does 
 
   const strip = page.getByRole('region', { name: 'Event day' });
   const cell = (label: string) => strip.getByRole('listitem').filter({ has: page.locator('.event-day-label', { hasText: label }) });
-  // Times follow the browser's locale (12- or 24-hour clock).
-  // Late in the day the event ends tomorrow, and the time then carries its date ("Dec 28 12:15 AM").
-  await expect(cell('Doors')).toContainText(/Open until (?:[A-Z][a-z]{2} \d{1,2} )?\d{1,2}:\d{2}/);
+  // Times follow the browser's locale (12- or 24-hour clock). Doors closing on another day show the date too (tests/client-time.test.ts).
+  await expect(cell('Doors')).toContainText(/Open until \d{1,2}:\d{2}/);
   await expect(cell('Scanners')).toContainText('1 in use');
   // The exact time of the newest admission (OperationsSummary.lastAdmissionAt), not a 5-minute window.
   await expect(cell('Last admission')).toContainText(/\d{1,2}:\d{2}/);

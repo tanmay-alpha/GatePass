@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromZoneInput, isValidTimeZone, listTimeZones, toZoneInput, zoneOffsetMs } from '../src/client/time';
+import { formatTimeInZone, fromZoneInput, isValidTimeZone, listTimeZones, toZoneInput, zoneOffsetMs } from '../src/client/time';
 
 describe('event time zone conversion', () => {
   it('reads a wall-clock input in the event zone, not the browser zone', () => {
@@ -39,6 +39,17 @@ describe('event time zone conversion', () => {
     expect(fromZoneInput('2026-11-01T02:30', 'America/New_York')).toBe('2026-11-01T07:30:00.000Z');
     // Europe changes at 01:00 UTC on 25 October 2026.
     expect(fromZoneInput('2026-10-25T02:30', 'Europe/Berlin')).toBe('2026-10-25T00:30:00.000Z');
+  });
+
+  it('adds the date to a time only when it falls on another day in the event zone', () => {
+    const closes = '2026-12-28T00:08:00.000Z';
+    const sameDay = formatTimeInZone(closes, 'UTC', Date.parse('2026-12-28T00:01:00.000Z'));
+    const dayBefore = formatTimeInZone(closes, 'UTC', Date.parse('2026-12-27T23:08:00.000Z'));
+    expect(sameDay).toMatch(/^\d{1,2}:08/);
+    expect(dayBefore).toContain('28');
+    expect(dayBefore.endsWith(` ${sameDay}`)).toBe(true);
+    // The same two instants are both on 28 December in India.
+    expect(formatTimeInZone(closes, 'Asia/Kolkata', Date.parse('2026-12-27T23:08:00.000Z'))).toMatch(/^\d{1,2}:38/);
   });
 
   it('rejects malformed input and knows valid zones', () => {
