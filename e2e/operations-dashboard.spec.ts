@@ -51,7 +51,8 @@ test('a lookup admission counts as assisted on the dashboard; a typed code does 
   const strip = page.getByRole('region', { name: 'Event day' });
   const cell = (label: string) => strip.getByRole('listitem').filter({ has: page.locator('.event-day-label', { hasText: label }) });
   // Times follow the browser's locale (12- or 24-hour clock).
-  await expect(cell('Doors')).toContainText(/Open until \d{1,2}:\d{2}/);
+  // Late in the day the event ends tomorrow, and the time then carries its date ("Dec 28 12:15 AM").
+  await expect(cell('Doors')).toContainText(/Open until (?:[A-Z][a-z]{2} \d{1,2} )?\d{1,2}:\d{2}/);
   await expect(cell('Scanners')).toContainText('1 in use');
   // The exact time of the newest admission (OperationsSummary.lastAdmissionAt), not a 5-minute window.
   await expect(cell('Last admission')).toContainText(/\d{1,2}:\d{2}/);
