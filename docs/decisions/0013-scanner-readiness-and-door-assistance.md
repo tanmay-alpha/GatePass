@@ -35,7 +35,7 @@ it and the checklist treats a missing value as "no skew".
 
 A test code is the QR payload `gatepass:diagnostic:v1:<nonce>` (nonce 8–64
 base64url characters, `src/shared/diagnostic.ts`). The organiser shows it under
-Event → Scanners → "Camera test code" (rendered by the signed-in QR endpoint) on
+Event → Access → "Camera test code" (rendered by the signed-in QR endpoint) on
 a second screen or prints it.
 
 - While the checklist is open, the camera loop only looks for the test code and

@@ -55,7 +55,7 @@ export const SLOW_PROBE_MS = 1500;
 export const CLOCK_SKEW_WARN_MS = 2 * 60_000;
 
 export const DIAGNOSTIC_WHERE =
-  'Open the camera test code on a second screen or on paper (organiser: event page → Scanners → Camera test code) and hold it in front of this camera.';
+  'Open the camera test code on a second screen or on paper (organiser: event page → Access → Camera test code) and hold it in front of this camera.';
 
 const STATUS_PROBLEM: Record<Exclude<EventStatus, 'active'>, string> = {
   draft: 'The event is still a draft: every pass is refused.',
