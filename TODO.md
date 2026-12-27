@@ -42,7 +42,7 @@ Closed in Phase 5 (details in the engineering audit, "Phase 5 review"): **UX-R1*
 | SR-09 | Child-entity 404 messages ("Pass not found") differ from "Event not found". | B | Deferred (random v4 ids). | Same 404 body for missing and foreign entities. |
 | PROD-07 | Setup-checklist skips stored per browser. | D | Deferred. | Skips shared across the event team (stored server-side). |
 | PERF-01 | Event-loop delay spikes of 400–700 ms seen with no admin load in both the base and the Phase 5 build (laptop). | A | Cause not found. | Spikes explained (GC, fsync, Windows timer) or removed; measured on the durable host. |
-| CQ-01 | CodeQL alerts #5 (session cookie "clear-text storage"), #6 (SPA fallback rate limit, fixed on the branch) and #7–#10 (`user-controlled-bypass` on credential checks) on `main`. | B, Owner | Reviewed as false positives ([branch-protection.md](docs/branch-protection.md), engineering audit); not dismissed. | Owner dismisses with the recorded justification, or the alerts close. |
+| CQ-01 | CodeQL alerts #5 (session cookie "clear-text storage"), #7–#10 (`user-controlled-bypass` on credential checks) and #16 (the same rule on the owner-only status check) on `main`. | B, Owner | Reviewed as false positives ([branch-protection.md](docs/branch-protection.md), engineering audit); not dismissed. | Owner dismisses with the recorded justification, or the alerts close. |
 
 ## P3
 
