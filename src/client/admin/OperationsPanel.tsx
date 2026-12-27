@@ -433,7 +433,7 @@ function Scanners({ scanners, zone }: { scanners: OperationsSummary['scanners'];
                   <span className="strong">{scanner.label}</span>
                   <span className="muted small">
                     {scanner.gateName ?? 'Any gate'} · {scanner.lastUsedAt ? `last seen ${formatTimeInZone(scanner.lastUsedAt, zone)}` : 'never seen'}
-                    {scanner.scansLast15m ? ` · ${scanner.scansLast15m} scans in 15 min` : ''}
+                    {scanner.scansLast15m ? ` · ${scanner.scansLast15m} scan${scanner.scansLast15m === 1 ? '' : 's'} in 15 min` : ''}
                   </span>
                 </div>
                 <ToneBadge tone={state.tone}>{state.label}</ToneBadge>

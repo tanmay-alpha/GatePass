@@ -160,7 +160,7 @@ export function ScannerStation({ scannerKey, session: initialSession, onSignOut,
         return;
       }
       if (!testCode) {
-        setDiagnosticHint(isDiagnosticPayload(code) ? 'Unrecognised camera test code. Show the one on the event’s Scanners page.' : NOT_THE_TEST_CODE);
+        setDiagnosticHint(isDiagnosticPayload(code) ? 'Unrecognised camera test code. Show the one on the event’s Access tab.' : NOT_THE_TEST_CODE);
         return;
       }
       setDiagnosticHint('');

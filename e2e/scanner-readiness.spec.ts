@@ -105,6 +105,18 @@ function testCodeVideo(payload: string): string {
   return file;
 }
 
+test('the tab the checklist names for the camera test code exists and shows it', async ({ page }) => {
+  const door = await openDoor(page);
+  const guidance = await check(page, 'diagnostic').innerText();
+  const tab = /event page → (.+?) → Camera test code/.exec(guidance)?.[1];
+  expect(tab).toBeTruthy();
+
+  await page.goto(`/#/events/${door.eventId}`);
+  await page.getByRole('tab', { name: tab, exact: true }).click();
+  await page.getByText('Camera test code', { exact: true }).click();
+  await expect(page.getByRole('img', { name: 'Camera test QR code' })).toBeVisible();
+});
+
 test('the checklist shows the device state with guidance and reopens from the header; a typed test code is never sent', async ({ page, context }) => {
   const sent = redeemBodies(context);
   const leaked = testCodeRequests(context);
